@@ -1,0 +1,10 @@
+work/
+# never commit credentials
+*credentials*.json
+*-[0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f].json
+service-account*.json
+.env
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

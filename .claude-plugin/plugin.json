@@ -1,0 +1,9 @@
+{
+  "name": "gemini-nanobanana-rigging",
+  "description": "Split an illustration into pixel-aligned RGBA parts with Gemini image models (Vertex AI / AI Studio, or the Antigravity CLI) and export a rig-ready folder. Original pixels kept wherever visible; the model only inpaints what was hidden.",
+  "version": "0.1.0",
+  "author": {
+    "name": "SkylightStudio07"
+  },
+  "keywords": ["live2d", "layers", "rigging", "illustration", "gemini", "nano-banana", "vertex-ai", "antigravity", "image"]
+}
