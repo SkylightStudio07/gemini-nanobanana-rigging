@@ -39,7 +39,7 @@ Read the joints off the picture: open `source.png`, note the pixel position of e
 |---|---|
 | `hips`, `spine`, `chest`, `neck`, `head` | Required. Body sway, breathing, head follow. |
 | `shoulder_l/r`, `arm_l/r`, `hand_l/r` | Arm sway, the wave gesture. Shoulder = shoulder joint, arm = elbow, hand = wrist. |
-| `leg_l/r`, `knee_l/r`, `foot_l/r` | Weight shift while standing: hips tilt, feet stay. |
+| `leg_l/r`, `knee_l/r`, `foot_l/r` | Weight shift while standing: the hips slide to one side and tilt, the feet stay. Put `foot_l/r` at the ankles; that is the spot that stays planted. |
 | `skirt_c`, `skirt_l`, `skirt_r` | Skirt sway. |
 | `ear_l`, `ear_r` | Animal ears that twitch now and then. Parent `head`. |
 | `bust` | Follows breathing a little late. Parent `chest`. |

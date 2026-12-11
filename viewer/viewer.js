@@ -27,7 +27,7 @@
       showBones: 'Show bones', showMesh: 'Show mesh', fit: 'Fit to window', viewHint: 'Wheel to zoom, drag to move.',
       layers: 'Layers (back to front)', all: 'All', none: 'None',
       idleSpeed: 'Speed', bodySway: 'Body sway (°)', headFollow: 'Head sway (°)', breathing: 'Breathing',
-      bodyBob: 'Body bob', armSway: 'Arm sway (°)', hairSway: 'Hair sway (°)', propSwing: 'Tail / ribbon swing (°)',
+      bodyBob: 'Body bob', hipSlide: 'Weight shift', armSway: 'Arm sway (°)', hairSway: 'Hair sway (°)', propSwing: 'Tail / ribbon swing (°)',
       gestureScale: 'Gesture size',
       loading: 'Loading…', noManifest: 'No manifest.json with a rig-v2.json next to it was found.',
       badManifest: 'manifest.json has no canvas or parts.', badRig: 'rig-v2.json has no bones.',
@@ -49,7 +49,7 @@
       showBones: '뼈 보기', showMesh: '메시 보기', fit: '창에 맞추기', viewHint: '휠로 확대, 끌어서 이동.',
       layers: '레이어 (뒤 → 앞)', all: '모두', none: '없음',
       idleSpeed: '속도', bodySway: '몸 흔들림 (°)', headFollow: '머리 흔들림 (°)', breathing: '숨쉬기',
-      bodyBob: '상체 오르내림', armSway: '팔 흔들림 (°)', hairSway: '머리카락 흔들림 (°)', propSwing: '꼬리 · 리본 흔들림 (°)',
+      bodyBob: '상체 오르내림', hipSlide: '체중 이동', armSway: '팔 흔들림 (°)', hairSway: '머리카락 흔들림 (°)', propSwing: '꼬리 · 리본 흔들림 (°)',
       gestureScale: '몸짓 크기',
       loading: '불러오는 중…', noManifest: 'rig-v2.json과 같이 있는 manifest.json을 찾지 못했습니다.',
       badManifest: 'manifest.json에 canvas나 parts가 없습니다.', badRig: 'rig-v2.json에 bones가 없습니다.',
@@ -74,6 +74,7 @@
     ['headFollow', 0, 3, 0.05, 0.45],
     ['breathing', 0, 0.03, 0.001, 0.008],
     ['bodyBob', 0, 0.2, 0.005, 0],
+    ['hipSlide', 0, 0.3, 0.005, 0.08],
     ['armSway', 0, 6, 0.1, 0],
     ['hairSway', 0, 12, 0.1, 2.5],
     ['propSwing', 0, 20, 0.5, 5],
@@ -376,11 +377,16 @@
       const sway = Math.sin(phase) * S.bodySway;
       const breath = (Math.sin(phase * 1.7 - 0.8) + 1) * 0.5;
       const standing = n.hips && n.leg_l && n.leg_r;
-      // weight shift: the hips tilt slowly, legs and upper body turn the other way so the feet stay put
-      const hipShift = standing ? Math.sin(phase * 0.45 + 0.9) * S.hipShift : 0;
-      if (standing) n.hips.rot += hipShift;
-      if (n.spine) { n.spine.rot += sway * 0.45 - hipShift; n.spine.py += (breath - 0.5) * 2 * S.bodyBob * PPU; }
-      if (n.chest) { n.chest.rot += sway; n.chest.sx += S.breathing * breath * 0.35; n.chest.sy += S.breathing * breath; }
+      // weight shift: the hips slide slowly to one side and tilt (that side's hip rises), each leg turns so its foot
+      // stays where it was, and the upper body gives back half of the slide (spine leans in, chest straightens again)
+      const weight = standing ? Math.sin(phase * 0.45 + 0.9) : 0;
+      const hipShift = weight * S.hipShift;
+      const slide = weight * S.hipSlide * PPU;
+      if (standing) { n.hips.rot += hipShift; n.hips.px += slide; }
+      const lean = standing && n.spine && n.head
+        ? Math.atan2(slide * 0.5, Math.max(1, n.head.restY - n.spine.restY)) * 180 / Math.PI : 0;
+      if (n.spine) { n.spine.rot += sway * 0.45 - hipShift + lean; n.spine.py += (breath - 0.5) * 2 * S.bodyBob * PPU; }
+      if (n.chest) { n.chest.rot += sway - lean; n.chest.sx += S.breathing * breath * 0.35; n.chest.sy += S.breathing * breath; }
       if (n.neck) n.neck.rot += -sway * 0.55;
       if (n.head) n.head.rot += -Math.sin(phase + 0.35) * S.headFollow;
       const skirt = Math.sin(phase * 0.92 + 1.1);
@@ -388,8 +394,24 @@
       if (n.skirt_l) n.skirt_l.rot += skirt * 0.85;
       if (n.skirt_r) n.skirt_r.rot += -skirt * 0.85;
       const step = Math.sin(phase * 0.72 + 0.2) * S.legStep;
-      if (n.leg_l) n.leg_l.rot += step - hipShift;
-      if (n.leg_r) n.leg_r.rot += -step - hipShift;
+      // how far a leg has to turn, and by how much it has to stretch (about 1 %), so that its foot stays exactly on
+      // its rest spot while the hip joint moves
+      const plant = (leg, foot) => {
+        const end = foot || n['knee_' + leg.name.slice(-1)];
+        if (!standing || !end) return 0;
+        const radians = hipShift * Math.PI / 180, ox = leg.restX - n.hips.restX, oy = leg.restY - n.hips.restY;
+        const jx = n.hips.restX + slide + ox * Math.cos(radians) - oy * Math.sin(radians);
+        const jy = n.hips.restY + ox * Math.sin(radians) + oy * Math.cos(radians);
+        const vx = end.restX - leg.restX, vy = end.restY - leg.restY, ux = end.restX - jx, uy = end.restY - jy;
+        const stretch = Math.hypot(ux, uy) / Math.max(0.001, Math.hypot(vx, vy));
+        leg.sx *= stretch; leg.sy *= stretch;
+        return Math.atan2(vx * uy - vy * ux, vx * ux + vy * uy) * 180 / Math.PI;
+      };
+      const plantL = n.leg_l ? plant(n.leg_l, n.foot_l) : 0, plantR = n.leg_r ? plant(n.leg_r, n.foot_r) : 0;
+      if (n.leg_l) n.leg_l.rot += step + plantL - hipShift;
+      if (n.leg_r) n.leg_r.rot += -step + plantR - hipShift;
+      if (n.foot_l) n.foot_l.rot -= plantL;
+      if (n.foot_r) n.foot_r.rot -= plantR;
 
       // ears: now and then one (or both) flicks outward and springs back
       if (n.ear_l || n.ear_r) {
