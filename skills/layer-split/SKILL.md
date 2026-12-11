@@ -1,6 +1,6 @@
 ---
 name: layer-split
-description: Split one finished illustration (character standing art, mecha, prop) into pixel-aligned RGBA parts — hair, ears, face, clothing, limbs, tail — for Live2D-style rigs, Spine, parallax or puppet animation, using Google's Gemini image models, either free through the Antigravity CLI (agy, subscription quota) or paid per image on Vertex AI / AI Studio (about $0.05 per part). Use when the user asks to separate, decompose, cut or layer an illustration into parts (파츠 분리, 레이어 분절, 파츠 분해), or when a Gemini app attempt gave duplicated, redrawn or misaligned parts.
+description: Split one finished illustration (character standing art, mecha, prop) into pixel-aligned RGBA parts — hair, ears, face, clothing, limbs, tail — for Live2D-style rigs, Spine, parallax or puppet animation, using Google's Gemini image models, either free through the Antigravity CLI (agy, subscription quota) or paid per image on Vertex AI / AI Studio (about $0.05 per part). Also turns the parts into a bone rig (idle sway, breathing, blink, gestures) that plays in the bundled browser viewer and imports in Unity. Use when the user asks to separate, decompose, cut or layer an illustration into parts (파츠 분리, 레이어 분절, 파츠 분해), to rig a split character (리깅), or when a Gemini app attempt gave duplicated, redrawn or misaligned parts.
 ---
 
 # Layer split (Gemini via Vertex AI or agy)
@@ -10,9 +10,10 @@ One image call per layer group, all on the source's own canvas. Then a script pu
 - `scripts/layer_tool.py`: `init`, `prompts`, `build`, `stack` (Pillow + numpy).
 - `scripts/run_agy.py`: runs the image calls through agy (free, subscription quota, about 12 images per few hours).
 - `scripts/run_vertex.py`: runs them on Vertex AI with a service-account JSON (or AI Studio with `--studio` and `GEMINI_API_KEY`). Paid per image; prints the estimate first and needs `--yes`.
-- `scripts/export_rigv2.py`: turns full-canvas layers plus a bone map (`RIG_MAP.json`) into a rig folder (`manifest.json`, `rig-v2.json`, `layers/`, `expressions/`). Its docstring has the map format.
+- `scripts/export_rigv2.py`: turns full-canvas layers plus a bone map (`RIG_MAP.json`) into a rig folder (`manifest.json`, `rig-v2.json`, `layers/`, `expressions/`).
 - `references/layer-plans.md`: ready plans (basic 10 parts, Live2D ~24 parts, mecha/prop) and how to order them.
 - `references/prompting.md`: the prompt template, why each line is there, and the failure gallery.
+- `references/rig-map.md`: how to write `RIG_MAP.json` — which bone names and layer ids make a part move, expression layers, and what to check in the viewer.
 
 ## Rules
 
@@ -91,6 +92,22 @@ Open `contact_sheet.png` and `diff.png` yourself. Read the report:
 Hand fixes: edit `layers/<name>.png`, then `layer_tool.py stack work/art` re-exports without calling anything.
 
 Report to the user: the contact sheet, the restack numbers, how many image calls were spent, and anything flagged.
+
+### 5. Rig (when the user wants the parts to move)
+
+Read `references/rig-map.md` first. The rig has no hand animation: each layer moves according to its `id` and the bone names, so the map is mostly naming.
+
+1. Write `RIG_MAP.json`: canvas size, the parts **back to front** (the reverse of `plan.json`) with ids the player recognises, and the joints read off `source.png` in canvas pixels.
+2. Blink, smiling eyes and an open mouth are extra layers (`eye_close`, `eye_smile`, `mouth_open`), one image call each. Ask before spending them; a rig without them still plays.
+3. Export and check:
+
+```
+python scripts/export_rigv2.py RIG_MAP.json out/rig
+```
+
+Open `viewer/index.html` from this repository (or https://skylightstudio07.github.io/gemini-nanobanana-rigging/viewer/) and drop `out/rig` on it. Turn on Bones and Mesh, play each gesture, close the eyes. Fix names and joints in the map and export again; no image calls are needed for that.
+
+For Unity, the folder imports with the Sprite Lab package: https://github.com/SkylightStudio07/SpriteLab-Packages
 
 ## Vertex facts (checked 2026-12)
 
