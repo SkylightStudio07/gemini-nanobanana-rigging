@@ -11,6 +11,10 @@
 
 **[뷰어 열기](https://skylightstudio07.github.io/gemini-nanobanana-rigging/viewer/)**: 이 스킬의 결과물로 리깅한 샘플 캐릭터가 브라우저에서 바로 움직입니다.
 
+[![샘플 리그와 뼈를 띄운 뷰어](showcase/viewer.ko.png)](https://skylightstudio07.github.io/gemini-nanobanana-rigging/viewer/)
+
+뼈를 띄운 뷰어. 뼈에 붙은 이름이 각 파츠가 어떻게 움직일지를 정합니다.
+
 [English README](README.md)
 
 ## 결과 예시

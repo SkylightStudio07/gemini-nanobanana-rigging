@@ -11,6 +11,10 @@ The image model is Google's Gemini image model ("Nano Banana"). Two backends are
 
 **[Open the viewer](https://skylightstudio07.github.io/gemini-nanobanana-rigging/viewer/)**: a sample character rigged from this skill's output, playing in your browser.
 
+[![The viewer with the sample rig and its bones shown](showcase/viewer.png)](https://skylightstudio07.github.io/gemini-nanobanana-rigging/viewer/)
+
+The viewer with bones shown. The names on the bones are what decides how each part moves.
+
 [한국어 README](README.ko.md)
 
 ## Showcase
