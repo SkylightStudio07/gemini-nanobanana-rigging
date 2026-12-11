@@ -11,6 +11,20 @@ The image model is Google's Gemini image model ("Nano Banana"). Two backends are
 
 [한국어 README](README.ko.md)
 
+## Showcase
+
+Five characters from the author's game. Each started as a single finished illustration, was split into layers with this skill, and was rigged in Unity from the exported folder: breathing, blinking, hair sway and small gestures.
+
+| Lobby | Armory |
+|---|---|
+| ![Rigged character in the lobby screen](showcase/lobby.gif) | ![Rigged character in the armory screen](showcase/armory.gif) |
+
+| Shop | Archive |
+|---|---|
+| ![Rigged character in the shop screen](showcase/shop.gif) | ![Rigged character in the archive screen](showcase/archive.gif) |
+
+![Rigged character in an in-run event screen](showcase/blessing.gif)
+
 ## How it differs from "ask the model for all the layers"
 
 1. **One image call per layer group**, each on the source's own canvas, always with the original as the only reference.
