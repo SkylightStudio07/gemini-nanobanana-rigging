@@ -137,3 +137,9 @@ The sliders start at the Unity package's defaults. Amounts tuned per character i
 - Vertex: nothing is spent without `--yes`; `--max-usd` (default 5) refuses bigger runs. A service-account key is passed by path only. The scripts never open, print or copy it, and `.gitignore` blocks common key file names.
 - agy: never buys credits, never reads agy's private folders or credential files, never uses `--dangerously-skip-permissions`. Tool permissions are passed per run through `--settings` and are not saved.
 - Both: one job at a time, a failed call stops the run, nothing is retried automatically.
+
+## License
+
+The code (the skill, its scripts and the viewer) is under the [MIT License](LICENSE).
+
+The sample rig in `viewer/sample/` and the recordings in `showcase/` are artwork from the author's game. They are not covered by the MIT license and may not be reused.

@@ -137,3 +137,9 @@ python skills/layer-split/scripts/layer_tool.py build work/art
 - Vertex: `--yes` 없이는 한 푼도 쓰지 않고, `--max-usd`(기본 5)를 넘는 실행은 거부합니다. 서비스 계정 키는 경로로만 넘깁니다. 스크립트는 키 파일을 열거나 출력하거나 복사하지 않고, `.gitignore`가 흔한 키 파일 이름을 막습니다.
 - agy: 크레딧을 결제하지 않고, agy의 개인 폴더나 인증 파일을 읽지 않고, `--dangerously-skip-permissions`를 쓰지 않습니다. 도구 권한은 실행마다 `--settings`로만 넘기고 저장하지 않습니다.
 - 공통: 한 번에 한 작업, 실패한 호출에서 멈추고, 자동 재시도는 없습니다.
+
+## 라이선스
+
+코드(스킬, 스크립트, 뷰어)는 [MIT 라이선스](LICENSE)입니다.
+
+`viewer/sample/`의 샘플 리그와 `showcase/`의 녹화는 제작자의 게임 그림입니다. MIT 라이선스 대상이 아니며 가져다 쓸 수 없습니다.

@@ -1,0 +1,1 @@
+The files in this folder are artwork from the author's game. They are not covered by the MIT license of this repository. All rights reserved: they are here to show what the tool produces, not to be reused.
