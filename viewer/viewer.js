@@ -733,16 +733,32 @@
   }
 
   // readText(path) and readImage(path) read one file of the rig folder
+  // Loading overlay: the name of what is being read and a bar that fills as its files arrive.
+  function showLoading(label, done, total) {
+    $('loading').hidden = false;
+    $('empty').style.visibility = 'hidden'; // the drop hint would show through the dimmed stage
+    $('loadingName').textContent = label ? T.loading.replace('…', '') + ' · ' + label : T.loading;
+    $('loadingCount').textContent = total ? done + ' / ' + total : '';
+    $('loadingBar').style.width = total ? (100 * done / total).toFixed(1) + '%' : '0';
+  }
+  function hideLoading() { $('loading').hidden = true; $('empty').style.visibility = ''; }
+
   let loadToken = 0; // a newer load makes an older one that is still reading give up
   async function loadRig(readText, readImage, label) {
     const token = ++loadToken;
-    setStatus(T.loading);
+    setStatus('');
+    showLoading(label);
     try {
       const manifest = JSON.parse((await readText('manifest.json')).replace(/^﻿/, ''));
       const rigData = JSON.parse((await readText('rig-v2.json')).replace(/^﻿/, ''));
       const records = (manifest.parts || []).concat(manifest.expressions || []);
       const images = new Map();
-      await Promise.all(records.map(async (record) => { images.set(record.file, await readImage(record.file)); }));
+      let done = 0;
+      showLoading(label, done, records.length);
+      await Promise.all(records.map(async (record) => {
+        images.set(record.file, await readImage(record.file));
+        if (token === loadToken) showLoading(label, ++done, records.length);
+      }));
       if (token !== loadToken) return;
       const built = buildRig(manifest, rigData, images);
       if (rig) rig.drawables.forEach((d) => { if (d.texture) gl.deleteTexture(d.texture); });
@@ -755,11 +771,11 @@
       buildPartList();
       refreshButtons();
       applyQueryState();
-      setStatus('');
+      hideLoading();
       window.rigViewerReady = true;
     } catch (error) {
       console.error(error);
-      if (token === loadToken) setStatus(error.message || String(error), true);
+      if (token === loadToken) { hideLoading(); setStatus(error.message || String(error), true); }
     }
   }
 
@@ -792,7 +808,7 @@
       .map((p) => p.slice(0, p.length - 'manifest.json'.length))
       .filter((root) => files.has(root + 'rig-v2.json'))
       .sort((p, q) => p.length - q.length);
-    if (roots.length === 0) { setStatus(T.noManifest, true); return; }
+    if (roots.length === 0) { hideLoading(); setStatus(T.noManifest, true); return; }
     const root = roots[0];
     const blob = (path) => {
       const found = files.get(root + path);
@@ -842,9 +858,10 @@
   }
 
   async function openZip(file) {
-    setStatus(T.loading);
+    setStatus('');
+    showLoading(file.name);
     try { await loadFromFiles(await unzip(file), file.name.replace(/\.zip$/i, '')); }
-    catch (error) { console.error(error); setStatus(error.message || String(error), true); }
+    catch (error) { console.error(error); hideLoading(); setStatus(error.message || String(error), true); }
   }
 
   function readEntry(entry, path, files) {
@@ -980,10 +997,10 @@
   if (query.has('rig')) loadFromUrl(query.get('rig'));
   else if (query.has('zip')) {
     const url = query.get('zip');
-    setStatus(T.loading);
+    showLoading(url.split('/').pop());
     fetch(url).then((r) => { if (!r.ok) throw new Error(T.loadFailed + url); return r.blob(); })
       .then((blob) => openZip(new File([blob], url.split('/').pop() || 'rig.zip')))
-      .catch((error) => setStatus(error.message || String(error), true));
+      .catch((error) => { hideLoading(); setStatus(error.message || String(error), true); });
   }
   if (location.protocol.startsWith('http'))
     fetch('templates/index.json').then((r) => (r.ok ? r.json() : [])).then((list) => {
