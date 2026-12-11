@@ -121,7 +121,7 @@ The folder is the "Rigging V2" format read by the author's Sprite Lab Unity pack
 `viewer/` is a static page that plays an exported rig folder in the browser, so you can check a rig and show it to someone without Unity. Use the [hosted copy](https://skylightstudio07.github.io/gemini-nanobanana-rigging/viewer/) or open `viewer/index.html` (a double-click is enough), then drop the rig folder, or a ZIP of it, onto the page.
 
 - It rebuilds what the Unity importer builds: one grid mesh per part, two-bone skin weights chosen from the part id, and a root and tip bone for every hair and tail part.
-- It plays the same motion: breathing, body and head sway, hair, ears, tails and ribbons, floating props, blinking, and the nod / tilt / laugh / wave gestures.
+- It plays the same motion: breathing, body and head sway, hair, ears, tails and ribbons, floating props, blinking, and the tilt and laugh gestures.
 - Bone and mesh overlays, a checkbox per layer, and sliders for the motion amounts help when you are writing the bone map.
 - Files are read inside the browser. Nothing is uploaded.
 - On a web server, `?rig=<folder url>` or `?zip=<zip url>` loads a hosted rig, and the rig in `viewer/sample/` is loaded on its own. That sample is one of the author's game characters, there to show the format; it is not free art to reuse.

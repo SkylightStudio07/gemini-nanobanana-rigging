@@ -20,7 +20,7 @@
       emptyBody: 'The folder written by export_rigv2.py: manifest.json, rig-v2.json, layers/ and expressions/.',
       emptyLocal: 'Files are read in your browser. Nothing is uploaded.',
       load: 'Load', openFolder: 'Open folder', openZip: 'Open ZIP',
-      gestures: 'Gestures', nod: 'Nod', tilt: 'Tilt', laugh: 'Laugh', wave: 'Wave',
+      gestures: 'Gestures', tilt: 'Tilt', laugh: 'Laugh',
       face: 'Face', blink: 'Blink', smile: 'Smile eyes', talk: 'Talk', autoBlink: 'Blink automatically',
       idle: 'Idle motion', idleOn: 'Play idle motion', reset: 'Reset values',
       view: 'View', bgChecker: 'Checker', bgDark: 'Dark', bgLight: 'Light', bgGreen: 'Green',
@@ -34,7 +34,7 @@
       missingFile: 'Missing file: ', loadFailed: 'Could not load: ', zipMethod: 'This ZIP uses a compression this page cannot read.',
       info: (r) => `${r.W} × ${r.H} px · ${r.partCount} layers · ${r.exprCount} expression layers · ${r.bones.length} bones`,
       noClosedEyes: 'This rig has no closed-eye layer, so it does not blink.',
-      noSmile: 'no smile-eye layer', noMouth: 'no open-mouth layer', noArms: 'no arm bones',
+      noSmile: 'no smile-eye layer', noMouth: 'no open-mouth layer',
       lacks: 'Not in this rig: ',
     },
     ko: {
@@ -42,7 +42,7 @@
       emptyBody: 'export_rigv2.py가 만든 폴더입니다: manifest.json, rig-v2.json, layers/, expressions/.',
       emptyLocal: '파일은 브라우저 안에서만 읽습니다. 어디에도 올라가지 않습니다.',
       load: '불러오기', openFolder: '폴더 열기', openZip: 'ZIP 열기',
-      gestures: '몸짓', nod: '끄덕', tilt: '갸웃', laugh: '들썩', wave: '손 흔들기',
+      gestures: '몸짓', tilt: '갸웃', laugh: '들썩',
       face: '표정', blink: '깜빡', smile: '웃는 눈', talk: '말하기', autoBlink: '자동으로 깜빡이기',
       idle: '대기 동작', idleOn: '대기 동작 재생', reset: '값 되돌리기',
       view: '보기', bgChecker: '체크', bgDark: '어둡게', bgLight: '밝게', bgGreen: '초록',
@@ -56,7 +56,7 @@
       missingFile: '파일이 없습니다: ', loadFailed: '불러오지 못했습니다: ', zipMethod: '이 ZIP은 이 페이지가 읽지 못하는 압축 방식입니다.',
       info: (r) => `${r.W} × ${r.H} px · 레이어 ${r.partCount}장 · 표정 레이어 ${r.exprCount}장 · 뼈 ${r.bones.length}개`,
       noClosedEyes: '감은 눈 레이어가 없는 리그라 깜빡이지 않습니다.',
-      noSmile: '웃는 눈 레이어', noMouth: '벌린 입 레이어', noArms: '팔 뼈',
+      noSmile: '웃는 눈 레이어', noMouth: '벌린 입 레이어',
       lacks: '이 리그에 없는 것: ',
     },
   };
@@ -856,7 +856,6 @@
     $('smile').disabled = !rig.hasSmile; if (!rig.hasSmile) lacks.push(T.noSmile);
     $('talk').disabled = !rig.hasMouth; if (!rig.hasMouth) lacks.push(T.noMouth);
     $('blinkNow').disabled = !rig.hasClosedEyes;
-    document.querySelector('[data-gesture="wave"]').disabled = !rig.canWave; if (!rig.canWave) lacks.push(T.noArms);
     $('smile').classList.remove('on'); $('talk').classList.remove('on');
     $('faceHint').textContent = !rig.hasClosedEyes ? T.noClosedEyes : (lacks.length ? T.lacks + lacks.join(', ') : '');
   }
