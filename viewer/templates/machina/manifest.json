@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 1,
+  "status": "ready",
+  "canvas": {
+    "width": 2176,
+    "height": 3868,
+    "origin": "top-left"
+  },
+  "parts": [
+    {
+      "id": "coat_back",
+      "file": "layers/coat_back.png",
+      "left": 315,
+      "top": 662,
+      "width": 1253,
+      "height": 2216,
+      "runtimeName": "coat_back",
+      "sourceLayerName": "coat_back",
+      "depthMedian": 1.0
+    },
+    {
+      "id": "back_hair",
+      "file": "layers/back_hair.png",
+      "left": 896,
+      "top": 121,
+      "width": 500,
+      "height": 662,
+      "runtimeName": "back_hair",
+      "sourceLayerName": "back_hair",
+      "depthMedian": 0.9231
+    },
+    {
+      "id": "hood",
+      "file": "layers/hood.png",
+      "left": 685,
+      "top": 31,
+      "width": 943,
+      "height": 1686,
+      "runtimeName": "hood",
+      "sourceLayerName": "hood",
+      "depthMedian": 0.8462
+    },
+    {
+      "id": "head",
+      "file": "layers/head.png",
+      "left": 952,
+      "top": 161,
+      "width": 381,
+      "height": 601,
+      "runtimeName": "head",
+      "sourceLayerName": "head",
+      "depthMedian": 0.7692
+    },
+    {
+      "id": "legwear",
+      "file": "layers/legwear.png",
+      "left": 713,
+      "top": 1364,
+      "width": 724,
+      "height": 2444,
+      "runtimeName": "legwear",
+      "sourceLayerName": "legwear",
+      "depthMedian": 0.6154
+    },
+    {
+      "id": "topwear",
+      "file": "layers/topwear.png",
+      "left": 714,
+      "top": 605,
+      "width": 804,
+      "height": 1253,
+      "runtimeName": "topwear",
+      "sourceLayerName": "topwear",
+      "depthMedian": 0.5385
+    },
+    {
+      "id": "bust",
+      "file": "layers/bust.png",
+      "left": 856,
+      "top": 726,
+      "width": 584,
+      "height": 459,
+      "runtimeName": "bust",
+      "sourceLayerName": "chest",
+      "depthMedian": 0.4615
+    },
+    {
+      "id": "coat",
+      "file": "layers/coat.png",
+      "left": 47,
+      "top": 650,
+      "width": 1992,
+      "height": 2703,
+      "runtimeName": "coat",
+      "sourceLayerName": "coat",
+      "depthMedian": 0.3846
+    },
+    {
+      "id": "front_hair",
+      "file": "layers/front_hair.png",
+      "left": 907,
+      "top": 163,
+      "width": 459,
+      "height": 568,
+      "runtimeName": "front_hair",
+      "sourceLayerName": "front_hair",
+      "depthMedian": 0.3077
+    },
+    {
+      "id": "swing_ribbon_r",
+      "file": "layers/swing_ribbon_r.png",
+      "left": 1591,
+      "top": 782,
+      "width": 550,
+      "height": 1744,
+      "runtimeName": "swing_ribbon_r",
+      "sourceLayerName": "ribbon_r",
+      "depthMedian": 0.2308
+    },
+    {
+      "id": "swing_ribbon_l",
+      "file": "layers/swing_ribbon_l.png",
+      "left": 62,
+      "top": 859,
+      "width": 677,
+      "height": 1603,
+      "runtimeName": "swing_ribbon_l",
+      "sourceLayerName": "ribbon_l",
+      "depthMedian": 0.1538
+    },
+    {
+      "id": "arm_down",
+      "file": "layers/arm_down.png",
+      "left": 1415,
+      "top": 720,
+      "width": 414,
+      "height": 1332,
+      "runtimeName": "arm_down",
+      "sourceLayerName": "arm_down",
+      "depthMedian": 0.0769
+    },
+    {
+      "id": "arm_raised",
+      "file": "layers/arm_raised.png",
+      "left": 405,
+      "top": 722,
+      "width": 461,
+      "height": 826,
+      "runtimeName": "arm_raised",
+      "sourceLayerName": "arm_raised",
+      "depthMedian": 0.0
+    }
+  ],
+  "expressions": [
+    {
+      "id": "eye_close",
+      "file": "expressions/eye_close.png",
+      "left": 980,
+      "top": 378,
+      "width": 313,
+      "height": 136,
+      "side": null,
+      "fade": "eyeClose"
+    }
+  ],
+  "layerOrder": [
+    "part:coat_back",
+    "part:back_hair",
+    "part:hood",
+    "part:head",
+    "expression:eye_close",
+    "part:legwear",
+    "part:topwear",
+    "part:bust",
+    "part:coat",
+    "part:front_hair",
+    "part:swing_ribbon_r",
+    "part:swing_ribbon_l",
+    "part:arm_down",
+    "part:arm_raised"
+  ],
+  "unityPixelsPerUnit": 100,
+  "warnings": [],
+  "source": "agy-layer-split"
+}

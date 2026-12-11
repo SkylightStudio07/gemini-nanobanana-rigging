@@ -1,0 +1,161 @@
+{
+  "schemaVersion": 1,
+  "status": "ready",
+  "canvas": {
+    "width": 1024,
+    "height": 1536,
+    "origin": "top-left"
+  },
+  "parts": [
+    {
+      "id": "back_hair",
+      "file": "layers/back_hair.png",
+      "left": 305,
+      "top": 46,
+      "width": 312,
+      "height": 291,
+      "runtimeName": "back_hair",
+      "sourceLayerName": "back_hair",
+      "depthMedian": 1.0
+    },
+    {
+      "id": "leg_r",
+      "file": "layers/leg_r.png",
+      "left": 486,
+      "top": 572,
+      "width": 537,
+      "height": 955,
+      "runtimeName": "leg_r",
+      "sourceLayerName": "leg_r",
+      "depthMedian": 0.9091
+    },
+    {
+      "id": "leg_l",
+      "file": "layers/leg_l.png",
+      "left": 0,
+      "top": 568,
+      "width": 491,
+      "height": 966,
+      "runtimeName": "leg_l",
+      "sourceLayerName": "leg_l",
+      "depthMedian": 0.8182
+    },
+    {
+      "id": "head",
+      "file": "layers/head.png",
+      "left": 335,
+      "top": 77,
+      "width": 199,
+      "height": 315,
+      "runtimeName": "head",
+      "sourceLayerName": "head",
+      "depthMedian": 0.7273
+    },
+    {
+      "id": "skirt",
+      "file": "layers/skirt.png",
+      "left": 253,
+      "top": 566,
+      "width": 451,
+      "height": 353,
+      "runtimeName": "skirt",
+      "sourceLayerName": "skirt",
+      "depthMedian": 0.5455
+    },
+    {
+      "id": "coat_shirt",
+      "file": "layers/coat_shirt.png",
+      "left": 305,
+      "top": 305,
+      "width": 286,
+      "height": 295,
+      "runtimeName": "coat_shirt",
+      "sourceLayerName": "topwear",
+      "depthMedian": 0.4545
+    },
+    {
+      "id": "bust",
+      "file": "layers/bust.png",
+      "left": 350,
+      "top": 380,
+      "width": 240,
+      "height": 170,
+      "runtimeName": "bust",
+      "sourceLayerName": "chest",
+      "depthMedian": 0.3636
+    },
+    {
+      "id": "headwear_beret",
+      "file": "layers/headwear_beret.png",
+      "left": 290,
+      "top": 1,
+      "width": 282,
+      "height": 157,
+      "runtimeName": "headwear_beret",
+      "sourceLayerName": "beret",
+      "depthMedian": 0.2727
+    },
+    {
+      "id": "front_hair",
+      "file": "layers/front_hair.png",
+      "left": 305,
+      "top": 50,
+      "width": 312,
+      "height": 287,
+      "runtimeName": "front_hair",
+      "sourceLayerName": "front_hair",
+      "depthMedian": 0.1818
+    },
+    {
+      "id": "arm_free",
+      "file": "layers/arm_free.png",
+      "left": 535,
+      "top": 347,
+      "width": 285,
+      "height": 473,
+      "runtimeName": "arm_free",
+      "sourceLayerName": "arm_free",
+      "depthMedian": 0.0909
+    },
+    {
+      "id": "arm_gun",
+      "file": "layers/arm_gun.png",
+      "left": 186,
+      "top": 306,
+      "width": 462,
+      "height": 258,
+      "runtimeName": "arm_gun",
+      "sourceLayerName": "arm_gun",
+      "depthMedian": 0.0
+    }
+  ],
+  "expressions": [
+    {
+      "id": "eye_close",
+      "file": "expressions/eye_close.png",
+      "left": 351,
+      "top": 193,
+      "width": 161,
+      "height": 57,
+      "side": null,
+      "fade": "eyeClose"
+    }
+  ],
+  "layerOrder": [
+    "part:back_hair",
+    "part:leg_r",
+    "part:leg_l",
+    "part:head",
+    "expression:eye_close",
+    "part:skirt",
+    "part:coat_shirt",
+    "part:bust",
+    "part:headwear_beret",
+    "part:front_hair",
+    "part:arm_free",
+    "part:arm_gun"
+  ],
+  "unityPixelsPerUnit": 100,
+  "warnings": [],
+  "source": "agy-layer-split"
+}

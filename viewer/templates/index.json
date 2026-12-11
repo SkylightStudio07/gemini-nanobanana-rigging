@@ -1,0 +1,70 @@
+[
+  {
+    "id": "aneri",
+    "name": {
+      "en": "Aneri",
+      "ko": "아네리"
+    },
+    "settings": {
+      "hairSway": 3,
+      "bodySway": 1,
+      "headFollow": 1.2,
+      "breathing": 0.012,
+      "bodyBob": 0.04,
+      "armSway": 1.2
+    }
+  },
+  {
+    "id": "roku",
+    "name": {
+      "en": "Roku",
+      "ko": "로쿠"
+    },
+    "settings": {
+      "hairSway": 0.8,
+      "bodySway": 0.4,
+      "headFollow": 0.5,
+      "breathing": 0.012,
+      "bodyBob": 0.04,
+      "armSway": 0.6
+    }
+  },
+  {
+    "id": "kuriye",
+    "name": {
+      "en": "Kuriye",
+      "ko": "쿠리에"
+    },
+    "settings": {
+      "hairSway": 3,
+      "bodySway": 1,
+      "headFollow": 1.2,
+      "breathing": 0.012,
+      "bodyBob": 0.04,
+      "armSway": 0
+    }
+  },
+  {
+    "id": "player",
+    "name": {
+      "en": "Player",
+      "ko": "플레이어"
+    },
+    "settings": {
+      "hairSway": 3,
+      "bodySway": 1,
+      "headFollow": 1.2,
+      "breathing": 0.012,
+      "bodyBob": 0.04,
+      "armSway": 1.2
+    }
+  },
+  {
+    "id": "machina",
+    "name": {
+      "en": "Machina",
+      "ko": "마키나"
+    },
+    "settings": {}
+  }
+]

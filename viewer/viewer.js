@@ -20,6 +20,7 @@
       emptyBody: 'The folder written by export_rigv2.py: manifest.json, rig-v2.json, layers/ and expressions/.',
       emptyLocal: 'Files are read in your browser. Nothing is uploaded.',
       load: 'Load', openFolder: 'Open folder', openZip: 'Open ZIP',
+      templates: 'Templates', templatesHint: 'Rigs made with this skill. The sliders are set to the values each one uses in the game.',
       gestures: 'Gestures', tilt: 'Tilt', laugh: 'Laugh',
       face: 'Face', blink: 'Blink', smile: 'Smile eyes', talk: 'Talk', autoBlink: 'Blink automatically',
       idle: 'Idle motion', idleOn: 'Play idle motion', reset: 'Reset values',
@@ -42,6 +43,7 @@
       emptyBody: 'export_rigv2.py가 만든 폴더입니다: manifest.json, rig-v2.json, layers/, expressions/.',
       emptyLocal: '파일은 브라우저 안에서만 읽습니다. 어디에도 올라가지 않습니다.',
       load: '불러오기', openFolder: '폴더 열기', openZip: 'ZIP 열기',
+      templates: '템플릿', templatesHint: '이 스킬로 만든 리그입니다. 슬라이더는 캐릭터마다 게임에서 쓰는 값으로 맞춰집니다.',
       gestures: '몸짓', tilt: '갸웃', laugh: '들썩',
       face: '표정', blink: '깜빡', smile: '웃는 눈', talk: '말하기', autoBlink: '자동으로 깜빡이기',
       idle: '대기 동작', idleOn: '대기 동작 재생', reset: '값 되돌리기',
@@ -104,12 +106,16 @@
     sliderBox.append(label);
     sliderInputs[key] = { input, value, show };
   }
-  $('resetSliders').addEventListener('click', () => {
+  // Back to the package defaults, then the given overrides (a template's own amounts).
+  function setSliders(overrides) {
     for (const key in sliderInputs) {
       const s = sliderInputs[key];
-      s.input.value = s.value; S[key] = s.value; s.show();
+      s.input.value = overrides && key in overrides ? overrides[key] : s.value;
+      S[key] = +s.input.value; s.show();
     }
-  });
+  }
+  let templateSettings = null; // what "Reset values" goes back to while a template is shown
+  $('resetSliders').addEventListener('click', () => setSliders(templateSettings));
 
   // ---------------------------------------------------------------- random (seedable so a fixed ?t= frame repeats)
   let seed = query.has('t') ? 12345 : (Math.random() * 2 ** 32) >>> 0;
@@ -727,7 +733,9 @@
   }
 
   // readText(path) and readImage(path) read one file of the rig folder
+  let loadToken = 0; // a newer load makes an older one that is still reading give up
   async function loadRig(readText, readImage, label) {
+    const token = ++loadToken;
     setStatus(T.loading);
     try {
       const manifest = JSON.parse((await readText('manifest.json')).replace(/^﻿/, ''));
@@ -735,6 +743,7 @@
       const records = (manifest.parts || []).concat(manifest.expressions || []);
       const images = new Map();
       await Promise.all(records.map(async (record) => { images.set(record.file, await readImage(record.file)); }));
+      if (token !== loadToken) return;
       const built = buildRig(manifest, rigData, images);
       if (rig) rig.drawables.forEach((d) => { if (d.texture) gl.deleteTexture(d.texture); });
       built.drawables.forEach((d) => { d.texture = d.image ? makeTexture(d.image) : null; });
@@ -750,12 +759,35 @@
       window.rigViewerReady = true;
     } catch (error) {
       console.error(error);
-      setStatus(error.message || String(error), true);
+      if (token === loadToken) setStatus(error.message || String(error), true);
     }
+  }
+
+  // Templates: rigs listed in templates/index.json next to this page ([{ id, name: {en, ko}, settings }]).
+  function markTemplate(id) {
+    document.querySelectorAll('#templates button').forEach((b) => b.classList.toggle('on', b.dataset.template === id));
+  }
+  function loadTemplate(template) {
+    templateSettings = template.settings || null;
+    setSliders(templateSettings);
+    markTemplate(template.id);
+    return loadFromUrl('templates/' + template.id, (template.name && (template.name[lang] || template.name.en)) || template.id);
+  }
+  function showTemplates(list) {
+    const box = $('templates');
+    for (const template of list) {
+      const button = document.createElement('button');
+      button.dataset.template = template.id;
+      button.textContent = (template.name && (template.name[lang] || template.name.en)) || template.id;
+      button.addEventListener('click', () => loadTemplate(template));
+      box.append(button);
+    }
+    $('templatesBox').hidden = list.length === 0;
   }
 
   // files: Map of relative path → Blob. The rig may sit in a sub-folder; take the shallowest manifest.json.
   function loadFromFiles(files, label) {
+    templateSettings = null; markTemplate(null);
     const roots = [...files.keys()].filter((p) => /(^|\/)manifest\.json$/.test(p))
       .map((p) => p.slice(0, p.length - 'manifest.json'.length))
       .filter((root) => files.has(root + 'rig-v2.json'))
@@ -772,13 +804,13 @@
       label || root.replace(/\/$/, '').split('/').pop());
   }
 
-  function loadFromUrl(base) {
+  function loadFromUrl(base, label) {
     if (!base.endsWith('/')) base += '/';
     return loadRig(async (path) => {
       const response = await fetch(base + path);
       if (!response.ok) throw new Error(T.loadFailed + base + path);
       return response.text();
-    }, (path) => imageFromUrl(base + path, false), base.replace(/\/$/, '').split('/').pop());
+    }, (path) => imageFromUrl(base + path, false), label || base.replace(/\/$/, '').split('/').pop());
   }
 
   // Minimal ZIP reader (stored and deflated entries).
@@ -930,7 +962,7 @@
   stage.addEventListener('dblclick', fitView);
 
   // ---------------------------------------------------------------- start-up
-  // ?rig=<folder url> or ?zip=<zip url> loads a hosted rig; without them a "sample/" folder next to this page is tried.
+  // ?rig=<folder url> or ?zip=<zip url> loads a hosted rig; without them the first template is shown (?template=<id> picks one).
   // ?t=<seconds> freezes time (for screenshots); ?gesture=nod&gt=0.2, ?smile=1, ?blink=1, ?talk=1,
   // ?bones=1, ?mesh=1, ?bg=dark set the matching state.
   function applyQueryState() {
@@ -952,6 +984,12 @@
     fetch(url).then((r) => { if (!r.ok) throw new Error(T.loadFailed + url); return r.blob(); })
       .then((blob) => openZip(new File([blob], url.split('/').pop() || 'rig.zip')))
       .catch((error) => setStatus(error.message || String(error), true));
-  } else if (location.protocol.startsWith('http'))
-    fetch('sample/manifest.json', { method: 'HEAD' }).then((r) => { if (r.ok) loadFromUrl('sample'); }).catch(() => {});
+  }
+  if (location.protocol.startsWith('http'))
+    fetch('templates/index.json').then((r) => (r.ok ? r.json() : [])).then((list) => {
+      if (!Array.isArray(list) || list.length === 0) return;
+      showTemplates(list);
+      if (query.has('rig') || query.has('zip')) return;
+      loadTemplate(list.find((t) => t.id === query.get('template')) || list[0]);
+    }).catch(() => {});
 })();

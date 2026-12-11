@@ -9,7 +9,7 @@ The image model is Google's Gemini image model ("Nano Banana"). Two backends are
 | **Vertex AI / AI Studio** | `run_vertex.py` | paid per image, about $0.05 per call at 2K | RGB JPG, keyed from a magenta or green background | stable, about 40 s per image, needs a service account or API key |
 | **Antigravity CLI (`agy`)** | `run_agy.py` | no per-image billing, spends the agy subscription's image quota | real RGBA PNG when asked for | small quota (about a dozen images per few hours), headless runs can be flaky |
 
-**[Open the viewer](https://skylightstudio07.github.io/gemini-nanobanana-rigging/viewer/)**: a sample character rigged from this skill's output, playing in your browser.
+**[Open the viewer](https://skylightstudio07.github.io/gemini-nanobanana-rigging/viewer/)**: five characters rigged from this skill's output, playing in your browser. Pick one from the template list.
 
 [![The viewer with the sample rig and its bones shown](showcase/viewer.png)](https://skylightstudio07.github.io/gemini-nanobanana-rigging/viewer/)
 
@@ -124,7 +124,7 @@ The folder is the "Rigging V2" format read by the author's Sprite Lab Unity pack
 - It plays the same motion: breathing, body and head sway, hair, ears, tails and ribbons, floating props, blinking, and the tilt and laugh gestures.
 - Bone and mesh overlays, a checkbox per layer, and sliders for the motion amounts help when you are writing the bone map.
 - Files are read inside the browser. Nothing is uploaded.
-- On a web server, `?rig=<folder url>` or `?zip=<zip url>` loads a hosted rig, and the rig in `viewer/sample/` is loaded on its own. That sample is one of the author's game characters, there to show the format; it is not free art to reuse.
+- On a web server, `?rig=<folder url>` or `?zip=<zip url>` loads a hosted rig. The rigs listed in `viewer/templates/index.json` appear as template buttons, each with the motion amounts it uses in the game, and the first one is loaded on its own (`?template=<id>` picks another). They are the author's game characters, there to show the format and what different rigs look like (standing, seated, tail, ribbons, floating props); they are not free art to reuse.
 
 The sliders start at the Unity package's defaults. Amounts tuned per character in a Unity scene are not stored in the rig folder, so the viewer does not know them.
 
@@ -146,4 +146,4 @@ The sliders start at the Unity package's defaults. Amounts tuned per character i
 
 The code (the skill, its scripts and the viewer) is under the [MIT License](LICENSE).
 
-The sample rig in `viewer/sample/` and the recordings in `showcase/` are artwork from the author's game. They are not covered by the MIT license and may not be reused.
+The template rigs in `viewer/templates/` and the recordings in `showcase/` are artwork from the author's game. They are not covered by the MIT license and may not be reused.

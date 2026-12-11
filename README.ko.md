@@ -9,7 +9,7 @@
 | **Vertex AI / AI Studio** | `run_vertex.py` | 장당 과금, 2K 기준 호출당 약 $0.05 | RGB JPG, 마젠타나 초록 배경을 키로 제거 | 안정적, 장당 40초쯤, 서비스 계정이나 API 키 필요 |
 | **Antigravity CLI(`agy`)** | `run_agy.py` | 장당 과금 없음, agy 구독의 이미지 할당량 사용 | 요청하면 진짜 RGBA PNG | 할당량이 작음(몇 시간에 십여 장), 헤드리스 실행이 불안정할 때가 있음 |
 
-**[뷰어 열기](https://skylightstudio07.github.io/gemini-nanobanana-rigging/viewer/)**: 이 스킬의 결과물로 리깅한 샘플 캐릭터가 브라우저에서 바로 움직입니다.
+**[뷰어 열기](https://skylightstudio07.github.io/gemini-nanobanana-rigging/viewer/)**: 이 스킬의 결과물로 리깅한 캐릭터 다섯 명이 브라우저에서 바로 움직입니다. 템플릿 목록에서 고르면 됩니다.
 
 [![샘플 리그와 뼈를 띄운 뷰어](showcase/viewer.ko.png)](https://skylightstudio07.github.io/gemini-nanobanana-rigging/viewer/)
 
@@ -124,7 +124,7 @@ python skills/layer-split/scripts/layer_tool.py build work/art
 - 같은 움직임을 재생합니다. 숨쉬기, 몸과 머리 흔들림, 머리카락, 귀, 꼬리와 리본, 떠 있는 소품, 눈 깜빡임, 갸웃 · 들썩 몸짓.
 - 뼈 · 메시 겹쳐 보기, 레이어별 체크박스, 움직임 크기 슬라이더가 있어 본 지도를 쓸 때 확인용으로 쓸 수 있습니다.
 - 파일은 브라우저 안에서만 읽습니다. 어디에도 올라가지 않습니다.
-- 웹 서버에 올리면 `?rig=<폴더 주소>`나 `?zip=<ZIP 주소>`로 올려 둔 리그를 불러오고, `viewer/sample/`에 든 리그는 알아서 불러옵니다. 이 샘플은 제작자의 게임 캐릭터로, 형식을 보여 주려고 넣은 것이며 가져다 쓸 수 있는 그림이 아닙니다.
+- 웹 서버에 올리면 `?rig=<폴더 주소>`나 `?zip=<ZIP 주소>`로 올려 둔 리그를 불러옵니다. `viewer/templates/index.json`에 적힌 리그는 템플릿 버튼으로 나오고, 캐릭터마다 게임에서 쓰는 움직임 값이 같이 적용되며, 첫 번째 것은 알아서 불러옵니다(`?template=<id>`로 다른 것을 고름). 제작자의 게임 캐릭터들로, 형식과 리그 종류(선 자세, 앉은 자세, 꼬리, 리본, 떠 있는 소품)를 보여 주려고 넣은 것이며 가져다 쓸 수 있는 그림이 아닙니다.
 
 슬라이더는 Unity 패키지의 기본값에서 시작합니다. Unity 씬에서 캐릭터마다 맞춘 값은 리그 폴더에 들어 있지 않아서 뷰어는 알지 못합니다.
 
@@ -146,4 +146,4 @@ python skills/layer-split/scripts/layer_tool.py build work/art
 
 코드(스킬, 스크립트, 뷰어)는 [MIT 라이선스](LICENSE)입니다.
 
-`viewer/sample/`의 샘플 리그와 `showcase/`의 녹화는 제작자의 게임 그림입니다. MIT 라이선스 대상이 아니며 가져다 쓸 수 없습니다.
+`viewer/templates/`의 템플릿 리그와 `showcase/`의 녹화는 제작자의 게임 그림입니다. MIT 라이선스 대상이 아니며 가져다 쓸 수 없습니다.
