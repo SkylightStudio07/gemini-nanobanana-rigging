@@ -9,6 +9,8 @@ The image model is Google's Gemini image model ("Nano Banana"). Two backends are
 | **Vertex AI / AI Studio** | `run_vertex.py` | paid per image, about $0.05 per call at 2K | RGB JPG, keyed from a magenta or green background | stable, about 40 s per image, needs a service account or API key |
 | **Antigravity CLI (`agy`)** | `run_agy.py` | no per-image billing, spends the agy subscription's image quota | real RGBA PNG when asked for | small quota (about a dozen images per few hours), headless runs can be flaky |
 
+**[Open the viewer](https://skylightstudio07.github.io/gemini-nanobanana-rigging/viewer/)**: a sample character rigged from this skill's output, playing in your browser.
+
 [한국어 README](README.ko.md)
 
 ## Showcase
@@ -40,6 +42,7 @@ A 4-layer mecha test (agy backend) restacked to a mean difference of 0.2/255 aga
 - `scripts/run_vertex.py`: runs the image calls on Vertex AI or AI Studio. Prints a cost estimate first and spends nothing without `--yes`.
 - `scripts/run_agy.py`: runs the image calls through the Antigravity CLI.
 - `scripts/export_rigv2.py`: turns the split layers plus a bone map into a rig folder (`manifest.json`, `rig-v2.json`, `layers/`, `expressions/`).
+- `viewer/`: a browser page that plays the exported rig folder (no install, no build).
 - `references/`: ready layer plans (10 parts, Live2D about 24 parts, mecha) and the prompt template with its failure gallery.
 
 ## Requirements
@@ -107,7 +110,19 @@ python skills/layer-split/scripts/layer_tool.py build work/art
 - `manifest.json`: part rectangles, draw order, expression overlays (e.g. closed eyes),
 - `rig-v2.json`: bones and mesh settings.
 
-The folder is the "Rigging V2" format read by the author's Sprite Lab Unity package, which is not part of this repo. The JSON is plain and easy to read from any other importer.
+The folder is the "Rigging V2" format read by the author's Sprite Lab Unity package, which lives in [SpriteLab-Packages](https://github.com/SkylightStudio07/SpriteLab-Packages). The JSON is plain and easy to read from any other importer.
+
+### Viewer
+
+`viewer/` is a static page that plays an exported rig folder in the browser, so you can check a rig and show it to someone without Unity. Use the [hosted copy](https://skylightstudio07.github.io/gemini-nanobanana-rigging/viewer/) or open `viewer/index.html` (a double-click is enough), then drop the rig folder, or a ZIP of it, onto the page.
+
+- It rebuilds what the Unity importer builds: one grid mesh per part, two-bone skin weights chosen from the part id, and a root and tip bone for every hair and tail part.
+- It plays the same motion: breathing, body and head sway, hair, ears, tails and ribbons, floating props, blinking, and the nod / tilt / laugh / wave gestures.
+- Bone and mesh overlays, a checkbox per layer, and sliders for the motion amounts help when you are writing the bone map.
+- Files are read inside the browser. Nothing is uploaded.
+- On a web server, `?rig=<folder url>` or `?zip=<zip url>` loads a hosted rig, and the rig in `viewer/sample/` is loaded on its own. That sample is one of the author's game characters, there to show the format; it is not free art to reuse.
+
+The sliders start at the Unity package's defaults. Amounts tuned per character in a Unity scene are not stored in the rig folder, so the viewer does not know them.
 
 ## Limits
 

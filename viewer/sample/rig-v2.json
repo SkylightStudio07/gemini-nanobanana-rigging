@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 1,
+  "kind": "unity-2d-animation-draft",
+  "canvas": {
+    "width": 1024,
+    "height": 1536,
+    "origin": "top-left"
+  },
+  "bounds": {
+    "left": 265,
+    "top": 0,
+    "right": 862,
+    "bottom": 1536
+  },
+  "bones": [
+    {
+      "name": "hips",
+      "parent": null,
+      "x": 518,
+      "y": 650,
+      "length": 110
+    },
+    {
+      "name": "spine",
+      "parent": "hips",
+      "x": 520,
+      "y": 545,
+      "length": 110
+    },
+    {
+      "name": "chest",
+      "parent": "spine",
+      "x": 524,
+      "y": 430,
+      "length": 100
+    },
+    {
+      "name": "neck",
+      "parent": "chest",
+      "x": 528,
+      "y": 330,
+      "length": 45
+    },
+    {
+      "name": "head",
+      "parent": "neck",
+      "x": 530,
+      "y": 285,
+      "length": 120
+    },
+    {
+      "name": "shoulder_l",
+      "parent": "chest",
+      "x": 405,
+      "y": 385,
+      "length": 170
+    },
+    {
+      "name": "arm_l",
+      "parent": "shoulder_l",
+      "x": 352,
+      "y": 548,
+      "length": 240
+    },
+    {
+      "name": "hand_l",
+      "parent": "arm_l",
+      "x": 322,
+      "y": 790,
+      "length": 80
+    },
+    {
+      "name": "shoulder_r",
+      "parent": "chest",
+      "x": 645,
+      "y": 385,
+      "length": 170
+    },
+    {
+      "name": "arm_r",
+      "parent": "shoulder_r",
+      "x": 795,
+      "y": 520,
+      "length": 120
+    },
+    {
+      "name": "hand_r",
+      "parent": "arm_r",
+      "x": 700,
+      "y": 600,
+      "length": 70
+    },
+    {
+      "name": "leg_l",
+      "parent": "hips",
+      "x": 478,
+      "y": 705,
+      "length": 300
+    },
+    {
+      "name": "knee_l",
+      "parent": "leg_l",
+      "x": 484,
+      "y": 1005,
+      "length": 330
+    },
+    {
+      "name": "foot_l",
+      "parent": "knee_l",
+      "x": 525,
+      "y": 1400,
+      "length": 80
+    },
+    {
+      "name": "leg_r",
+      "parent": "hips",
+      "x": 562,
+      "y": 705,
+      "length": 285
+    },
+    {
+      "name": "knee_r",
+      "parent": "leg_r",
+      "x": 575,
+      "y": 990,
+      "length": 300
+    },
+    {
+      "name": "foot_r",
+      "parent": "knee_r",
+      "x": 600,
+      "y": 1330,
+      "length": 80
+    },
+    {
+      "name": "hair_tail",
+      "parent": "hips",
+      "x": 668,
+      "y": 700,
+      "length": 340
+    },
+    {
+      "name": "ear_l",
+      "parent": "head",
+      "x": 472,
+      "y": 134,
+      "length": 110
+    },
+    {
+      "name": "ear_r",
+      "parent": "head",
+      "x": 566,
+      "y": 120,
+      "length": 110
+    }
+  ],
+  "mesh": {
+    "columns": 8,
+    "rows": 8,
+    "maxInfluences": 2
+  },
+  "poseSource": "manual",
+  "skirtBones": 0,
+  "warnings": []
+}

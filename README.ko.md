@@ -9,6 +9,8 @@
 | **Vertex AI / AI Studio** | `run_vertex.py` | 장당 과금, 2K 기준 호출당 약 $0.05 | RGB JPG, 마젠타나 초록 배경을 키로 제거 | 안정적, 장당 40초쯤, 서비스 계정이나 API 키 필요 |
 | **Antigravity CLI(`agy`)** | `run_agy.py` | 장당 과금 없음, agy 구독의 이미지 할당량 사용 | 요청하면 진짜 RGBA PNG | 할당량이 작음(몇 시간에 십여 장), 헤드리스 실행이 불안정할 때가 있음 |
 
+**[뷰어 열기](https://skylightstudio07.github.io/gemini-nanobanana-rigging/viewer/)**: 이 스킬의 결과물로 리깅한 샘플 캐릭터가 브라우저에서 바로 움직입니다.
+
 [English README](README.md)
 
 ## 결과 예시
@@ -40,6 +42,7 @@
 - `scripts/run_vertex.py`: Vertex AI나 AI Studio로 이미지 호출을 돌립니다. 먼저 예상 비용을 보여 주고 `--yes` 없이는 쓰지 않습니다.
 - `scripts/run_agy.py`: Antigravity CLI로 이미지 호출을 돌립니다.
 - `scripts/export_rigv2.py`: 나눈 레이어와 본 지도를 리그 폴더(`manifest.json`, `rig-v2.json`, `layers/`, `expressions/`)로 내보냅니다.
+- `viewer/`: 내보낸 리그 폴더를 재생하는 브라우저 페이지(설치 · 빌드 없음).
 - `references/`: 바로 쓸 레이어 계획(10파츠, Live2D 약 24파츠, 메카)과 프롬프트 틀, 실패 사례 모음.
 
 ## 필요한 것
@@ -107,7 +110,19 @@ python skills/layer-split/scripts/layer_tool.py build work/art
 - `manifest.json`: 파츠 사각형, 그리는 순서, 표정 덧그림(예: 감은 눈),
 - `rig-v2.json`: 본과 메시 설정.
 
-이 폴더는 제작자의 Unity 패키지 Sprite Lab이 읽는 "Rigging V2" 형식입니다. 그 패키지는 이 저장소에 들어 있지 않습니다. JSON이 단순해서 다른 임포터에서 읽기도 쉽습니다.
+이 폴더는 제작자의 Unity 패키지 Sprite Lab이 읽는 "Rigging V2" 형식입니다. 그 패키지는 [SpriteLab-Packages](https://github.com/SkylightStudio07/SpriteLab-Packages)에 있습니다. JSON이 단순해서 다른 임포터에서 읽기도 쉽습니다.
+
+### 뷰어
+
+`viewer/`는 내보낸 리그 폴더를 브라우저에서 재생하는 정적 페이지입니다. Unity 없이 리그를 확인하고 남에게 보여 줄 수 있습니다. [올려 둔 페이지](https://skylightstudio07.github.io/gemini-nanobanana-rigging/viewer/)를 쓰거나 `viewer/index.html`을 열고(더블클릭이면 됩니다), 리그 폴더나 그 폴더를 묶은 ZIP을 페이지에 끌어다 놓으세요.
+
+- Unity 임포터가 만드는 것을 그대로 다시 만듭니다. 파츠마다 격자 메시 하나, 파츠 id로 고른 뼈 두 개의 스킨 가중치, 머리카락 · 꼬리 파츠마다 뿌리 뼈와 끝 뼈.
+- 같은 움직임을 재생합니다. 숨쉬기, 몸과 머리 흔들림, 머리카락, 귀, 꼬리와 리본, 떠 있는 소품, 눈 깜빡임, 끄덕 · 갸웃 · 들썩 · 손 흔들기 몸짓.
+- 뼈 · 메시 겹쳐 보기, 레이어별 체크박스, 움직임 크기 슬라이더가 있어 본 지도를 쓸 때 확인용으로 쓸 수 있습니다.
+- 파일은 브라우저 안에서만 읽습니다. 어디에도 올라가지 않습니다.
+- 웹 서버에 올리면 `?rig=<폴더 주소>`나 `?zip=<ZIP 주소>`로 올려 둔 리그를 불러오고, `viewer/sample/`에 든 리그는 알아서 불러옵니다. 이 샘플은 제작자의 게임 캐릭터로, 형식을 보여 주려고 넣은 것이며 가져다 쓸 수 있는 그림이 아닙니다.
+
+슬라이더는 Unity 패키지의 기본값에서 시작합니다. Unity 씬에서 캐릭터마다 맞춘 값은 리그 폴더에 들어 있지 않아서 뷰어는 알지 못합니다.
 
 ## 한계
 
