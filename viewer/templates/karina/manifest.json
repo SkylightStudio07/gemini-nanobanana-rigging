@@ -19,26 +19,15 @@
       "depthMedian": 1.0
     },
     {
-      "id": "back_hair_r_lower",
-      "file": "layers/back_hair_r_lower.png",
-      "left": 395,
-      "top": 155,
-      "width": 514,
-      "height": 641,
-      "runtimeName": "back_hair_r_lower",
-      "sourceLayerName": "back_hair_r_lower",
-      "depthMedian": 0.973
-    },
-    {
-      "id": "back_hair_r_upper",
-      "file": "layers/back_hair_r_upper.png",
+      "id": "back_hair_r",
+      "file": "layers/back_hair_r.png",
       "left": 393,
       "top": 141,
       "width": 563,
-      "height": 527,
-      "runtimeName": "back_hair_r_upper",
-      "sourceLayerName": "back_hair_r_upper",
-      "depthMedian": 0.9459
+      "height": 655,
+      "runtimeName": "back_hair_r",
+      "sourceLayerName": "back_hair_r",
+      "depthMedian": 0.9722
     },
     {
       "id": "back_hair_l",
@@ -49,7 +38,7 @@
       "height": 672,
       "runtimeName": "back_hair_l",
       "sourceLayerName": "back_hair_l",
-      "depthMedian": 0.9189
+      "depthMedian": 0.9444
     },
     {
       "id": "leg_r",
@@ -60,7 +49,7 @@
       "height": 775,
       "runtimeName": "leg_r",
       "sourceLayerName": "leg_r",
-      "depthMedian": 0.8919
+      "depthMedian": 0.9167
     },
     {
       "id": "leg_l",
@@ -71,7 +60,7 @@
       "height": 829,
       "runtimeName": "leg_l",
       "sourceLayerName": "leg_l",
-      "depthMedian": 0.8649
+      "depthMedian": 0.8889
     },
     {
       "id": "shoe_r",
@@ -82,7 +71,7 @@
       "height": 267,
       "runtimeName": "shoe_r",
       "sourceLayerName": "shoe_r",
-      "depthMedian": 0.8378
+      "depthMedian": 0.8611
     },
     {
       "id": "shoe_l",
@@ -93,7 +82,7 @@
       "height": 238,
       "runtimeName": "shoe_l",
       "sourceLayerName": "shoe_l",
-      "depthMedian": 0.8108
+      "depthMedian": 0.8333
     },
     {
       "id": "face",
@@ -104,7 +93,7 @@
       "height": 278,
       "runtimeName": "face",
       "sourceLayerName": "face",
-      "depthMedian": 0.7838
+      "depthMedian": 0.8056
     },
     {
       "id": "eyewhite_1",
@@ -115,7 +104,7 @@
       "height": 21,
       "runtimeName": "eyewhite_1",
       "sourceLayerName": "eyewhite_1",
-      "depthMedian": 0.7027
+      "depthMedian": 0.7222
     },
     {
       "id": "eyewhite_2",
@@ -126,7 +115,7 @@
       "height": 21,
       "runtimeName": "eyewhite_2",
       "sourceLayerName": "eyewhite_2",
-      "depthMedian": 0.6757
+      "depthMedian": 0.6944
     },
     {
       "id": "irides_1",
@@ -137,7 +126,7 @@
       "height": 20,
       "runtimeName": "irides_1",
       "sourceLayerName": "irides_1",
-      "depthMedian": 0.6486
+      "depthMedian": 0.6667
     },
     {
       "id": "irides_2",
@@ -148,7 +137,7 @@
       "height": 21,
       "runtimeName": "irides_2",
       "sourceLayerName": "irides_2",
-      "depthMedian": 0.6216
+      "depthMedian": 0.6389
     },
     {
       "id": "eyelash_1",
@@ -159,7 +148,7 @@
       "height": 30,
       "runtimeName": "eyelash_1",
       "sourceLayerName": "eyelash_1",
-      "depthMedian": 0.5946
+      "depthMedian": 0.6111
     },
     {
       "id": "eyelash_2",
@@ -170,7 +159,7 @@
       "height": 28,
       "runtimeName": "eyelash_2",
       "sourceLayerName": "eyelash_2",
-      "depthMedian": 0.5676
+      "depthMedian": 0.5833
     },
     {
       "id": "eyelash_detail",
@@ -181,7 +170,7 @@
       "height": 55,
       "runtimeName": "eyelash_detail",
       "sourceLayerName": "eyelash_detail",
-      "depthMedian": 0.5405
+      "depthMedian": 0.5556
     },
     {
       "id": "eyebrow_1",
@@ -192,7 +181,7 @@
       "height": 29,
       "runtimeName": "eyebrow_1",
       "sourceLayerName": "eyebrow_1",
-      "depthMedian": 0.4595
+      "depthMedian": 0.4722
     },
     {
       "id": "eyebrow_2",
@@ -203,7 +192,7 @@
       "height": 26,
       "runtimeName": "eyebrow_2",
       "sourceLayerName": "eyebrow_2",
-      "depthMedian": 0.4324
+      "depthMedian": 0.4444
     },
     {
       "id": "bottomwear_skirt_under",
@@ -214,7 +203,7 @@
       "height": 140,
       "runtimeName": "bottomwear_skirt_under",
       "sourceLayerName": "skirt_under",
-      "depthMedian": 0.4054
+      "depthMedian": 0.4167
     },
     {
       "id": "bottomwear_skirt",
@@ -225,7 +214,7 @@
       "height": 314,
       "runtimeName": "bottomwear_skirt",
       "sourceLayerName": "skirt",
-      "depthMedian": 0.3784
+      "depthMedian": 0.3889
     },
     {
       "id": "topwear",
@@ -236,7 +225,7 @@
       "height": 359,
       "runtimeName": "topwear",
       "sourceLayerName": "shirt",
-      "depthMedian": 0.3514
+      "depthMedian": 0.3611
     },
     {
       "id": "arm_r",
@@ -247,7 +236,7 @@
       "height": 339,
       "runtimeName": "arm_r",
       "sourceLayerName": "arm_r",
-      "depthMedian": 0.3243
+      "depthMedian": 0.3333
     },
     {
       "id": "bottomwear_pouch_r",
@@ -258,7 +247,7 @@
       "height": 99,
       "runtimeName": "bottomwear_pouch_r",
       "sourceLayerName": "pouch_r",
-      "depthMedian": 0.2973
+      "depthMedian": 0.3056
     },
     {
       "id": "bottomwear_pouch_l",
@@ -269,7 +258,7 @@
       "height": 127,
       "runtimeName": "bottomwear_pouch_l",
       "sourceLayerName": "pouch_l",
-      "depthMedian": 0.2703
+      "depthMedian": 0.2778
     },
     {
       "id": "topwear_vest",
@@ -280,7 +269,7 @@
       "height": 344,
       "runtimeName": "topwear_vest",
       "sourceLayerName": "vest",
-      "depthMedian": 0.2432
+      "depthMedian": 0.25
     },
     {
       "id": "side_hair_r",
@@ -291,7 +280,7 @@
       "height": 258,
       "runtimeName": "side_hair_r",
       "sourceLayerName": "side_hair_r",
-      "depthMedian": 0.2162
+      "depthMedian": 0.2222
     },
     {
       "id": "side_hair_l",
@@ -302,7 +291,7 @@
       "height": 596,
       "runtimeName": "side_hair_l",
       "sourceLayerName": "side_hair_l",
-      "depthMedian": 0.1892
+      "depthMedian": 0.1944
     },
     {
       "id": "head",
@@ -313,7 +302,7 @@
       "height": 290,
       "runtimeName": "head",
       "sourceLayerName": "hair_cap",
-      "depthMedian": 0.1622
+      "depthMedian": 0.1667
     },
     {
       "id": "front_hair",
@@ -324,7 +313,7 @@
       "height": 95,
       "runtimeName": "front_hair",
       "sourceLayerName": "front_hair",
-      "depthMedian": 0.1351
+      "depthMedian": 0.1389
     },
     {
       "id": "arm_l",
@@ -335,7 +324,7 @@
       "height": 243,
       "runtimeName": "arm_l",
       "sourceLayerName": "arm_l",
-      "depthMedian": 0.1081
+      "depthMedian": 0.1111
     },
     {
       "id": "object_shotgun",
@@ -346,7 +335,7 @@
       "height": 552,
       "runtimeName": "object_shotgun",
       "sourceLayerName": "shotgun",
-      "depthMedian": 0.0811
+      "depthMedian": 0.0833
     },
     {
       "id": "object_pump",
@@ -357,7 +346,7 @@
       "height": 147,
       "runtimeName": "object_pump",
       "sourceLayerName": "pump",
-      "depthMedian": 0.0541
+      "depthMedian": 0.0556
     },
     {
       "id": "object_glove_2",
@@ -368,7 +357,7 @@
       "height": 112,
       "runtimeName": "object_glove_2",
       "sourceLayerName": "hand_r",
-      "depthMedian": 0.027
+      "depthMedian": 0.0278
     },
     {
       "id": "object_glove_1",
@@ -406,10 +395,10 @@
     {
       "id": "eye_close",
       "file": "expressions/eye_close.png",
-      "left": 266,
-      "top": 116,
-      "width": 156,
-      "height": 75,
+      "left": 275,
+      "top": 125,
+      "width": 144,
+      "height": 57,
       "side": null,
       "fade": "eyeClose"
     },
@@ -426,8 +415,7 @@
   ],
   "layerOrder": [
     "part:residual",
-    "part:back_hair_r_lower",
-    "part:back_hair_r_upper",
+    "part:back_hair_r",
     "part:back_hair_l",
     "part:leg_r",
     "part:leg_l",
