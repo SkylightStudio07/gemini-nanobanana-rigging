@@ -11,9 +11,9 @@
       "id": "residual",
       "file": "layers/residual.png",
       "left": 2,
-      "top": 117,
+      "top": 206,
       "width": 1013,
-      "height": 1367,
+      "height": 1278,
       "runtimeName": "residual",
       "sourceLayerName": "residual",
       "depthMedian": 1.0
@@ -22,12 +22,12 @@
       "id": "back_hair_r_lower",
       "file": "layers/back_hair_r_lower.png",
       "left": 395,
-      "top": 157,
+      "top": 155,
       "width": 514,
-      "height": 639,
+      "height": 641,
       "runtimeName": "back_hair_r_lower",
       "sourceLayerName": "back_hair_r_lower",
-      "depthMedian": 0.9714
+      "depthMedian": 0.973
     },
     {
       "id": "back_hair_r_upper",
@@ -38,7 +38,7 @@
       "height": 527,
       "runtimeName": "back_hair_r_upper",
       "sourceLayerName": "back_hair_r_upper",
-      "depthMedian": 0.9429
+      "depthMedian": 0.9459
     },
     {
       "id": "back_hair_l",
@@ -49,7 +49,7 @@
       "height": 672,
       "runtimeName": "back_hair_l",
       "sourceLayerName": "back_hair_l",
-      "depthMedian": 0.9143
+      "depthMedian": 0.9189
     },
     {
       "id": "leg_r",
@@ -60,7 +60,7 @@
       "height": 775,
       "runtimeName": "leg_r",
       "sourceLayerName": "leg_r",
-      "depthMedian": 0.8857
+      "depthMedian": 0.8919
     },
     {
       "id": "leg_l",
@@ -71,7 +71,7 @@
       "height": 829,
       "runtimeName": "leg_l",
       "sourceLayerName": "leg_l",
-      "depthMedian": 0.8571
+      "depthMedian": 0.8649
     },
     {
       "id": "shoe_r",
@@ -82,7 +82,7 @@
       "height": 267,
       "runtimeName": "shoe_r",
       "sourceLayerName": "shoe_r",
-      "depthMedian": 0.8286
+      "depthMedian": 0.8378
     },
     {
       "id": "shoe_l",
@@ -93,7 +93,7 @@
       "height": 238,
       "runtimeName": "shoe_l",
       "sourceLayerName": "shoe_l",
-      "depthMedian": 0.8
+      "depthMedian": 0.8108
     },
     {
       "id": "face",
@@ -104,7 +104,7 @@
       "height": 278,
       "runtimeName": "face",
       "sourceLayerName": "face",
-      "depthMedian": 0.7714
+      "depthMedian": 0.7838
     },
     {
       "id": "eyewhite_1",
@@ -115,7 +115,7 @@
       "height": 21,
       "runtimeName": "eyewhite_1",
       "sourceLayerName": "eyewhite_1",
-      "depthMedian": 0.6857
+      "depthMedian": 0.7027
     },
     {
       "id": "eyewhite_2",
@@ -126,7 +126,7 @@
       "height": 21,
       "runtimeName": "eyewhite_2",
       "sourceLayerName": "eyewhite_2",
-      "depthMedian": 0.6571
+      "depthMedian": 0.6757
     },
     {
       "id": "irides_1",
@@ -137,7 +137,7 @@
       "height": 20,
       "runtimeName": "irides_1",
       "sourceLayerName": "irides_1",
-      "depthMedian": 0.6286
+      "depthMedian": 0.6486
     },
     {
       "id": "irides_2",
@@ -148,7 +148,7 @@
       "height": 21,
       "runtimeName": "irides_2",
       "sourceLayerName": "irides_2",
-      "depthMedian": 0.6
+      "depthMedian": 0.6216
     },
     {
       "id": "eyelash_1",
@@ -159,7 +159,7 @@
       "height": 30,
       "runtimeName": "eyelash_1",
       "sourceLayerName": "eyelash_1",
-      "depthMedian": 0.5714
+      "depthMedian": 0.5946
     },
     {
       "id": "eyelash_2",
@@ -170,18 +170,18 @@
       "height": 28,
       "runtimeName": "eyelash_2",
       "sourceLayerName": "eyelash_2",
-      "depthMedian": 0.5429
+      "depthMedian": 0.5676
     },
     {
       "id": "eyelash_detail",
       "file": "layers/eyelash_detail.png",
-      "left": 261,
-      "top": 122,
-      "width": 175,
-      "height": 75,
+      "left": 277,
+      "top": 134,
+      "width": 137,
+      "height": 55,
       "runtimeName": "eyelash_detail",
       "sourceLayerName": "eyelash_detail",
-      "depthMedian": 0.5143
+      "depthMedian": 0.5405
     },
     {
       "id": "eyebrow_1",
@@ -192,7 +192,7 @@
       "height": 29,
       "runtimeName": "eyebrow_1",
       "sourceLayerName": "eyebrow_1",
-      "depthMedian": 0.4286
+      "depthMedian": 0.4595
     },
     {
       "id": "eyebrow_2",
@@ -203,7 +203,18 @@
       "height": 26,
       "runtimeName": "eyebrow_2",
       "sourceLayerName": "eyebrow_2",
-      "depthMedian": 0.4
+      "depthMedian": 0.4324
+    },
+    {
+      "id": "bottomwear_skirt_under",
+      "file": "layers/bottomwear_skirt_under.png",
+      "left": 116,
+      "top": 728,
+      "width": 359,
+      "height": 140,
+      "runtimeName": "bottomwear_skirt_under",
+      "sourceLayerName": "skirt_under",
+      "depthMedian": 0.4054
     },
     {
       "id": "bottomwear_skirt",
@@ -214,7 +225,7 @@
       "height": 314,
       "runtimeName": "bottomwear_skirt",
       "sourceLayerName": "skirt",
-      "depthMedian": 0.3714
+      "depthMedian": 0.3784
     },
     {
       "id": "topwear",
@@ -225,7 +236,7 @@
       "height": 359,
       "runtimeName": "topwear",
       "sourceLayerName": "shirt",
-      "depthMedian": 0.3429
+      "depthMedian": 0.3514
     },
     {
       "id": "arm_r",
@@ -236,7 +247,7 @@
       "height": 339,
       "runtimeName": "arm_r",
       "sourceLayerName": "arm_r",
-      "depthMedian": 0.3143
+      "depthMedian": 0.3243
     },
     {
       "id": "bottomwear_pouch_r",
@@ -247,7 +258,7 @@
       "height": 99,
       "runtimeName": "bottomwear_pouch_r",
       "sourceLayerName": "pouch_r",
-      "depthMedian": 0.2857
+      "depthMedian": 0.2973
     },
     {
       "id": "bottomwear_pouch_l",
@@ -258,7 +269,7 @@
       "height": 127,
       "runtimeName": "bottomwear_pouch_l",
       "sourceLayerName": "pouch_l",
-      "depthMedian": 0.2571
+      "depthMedian": 0.2703
     },
     {
       "id": "topwear_vest",
@@ -269,7 +280,7 @@
       "height": 344,
       "runtimeName": "topwear_vest",
       "sourceLayerName": "vest",
-      "depthMedian": 0.2286
+      "depthMedian": 0.2432
     },
     {
       "id": "side_hair_r",
@@ -280,7 +291,7 @@
       "height": 258,
       "runtimeName": "side_hair_r",
       "sourceLayerName": "side_hair_r",
-      "depthMedian": 0.2
+      "depthMedian": 0.2162
     },
     {
       "id": "side_hair_l",
@@ -291,18 +302,29 @@
       "height": 596,
       "runtimeName": "side_hair_l",
       "sourceLayerName": "side_hair_l",
-      "depthMedian": 0.1714
+      "depthMedian": 0.1892
+    },
+    {
+      "id": "head",
+      "file": "layers/head.png",
+      "left": 235,
+      "top": 0,
+      "width": 675,
+      "height": 290,
+      "runtimeName": "head",
+      "sourceLayerName": "hair_cap",
+      "depthMedian": 0.1622
     },
     {
       "id": "front_hair",
       "file": "layers/front_hair.png",
-      "left": 239,
-      "top": 0,
-      "width": 221,
-      "height": 187,
+      "left": 269,
+      "top": 90,
+      "width": 169,
+      "height": 95,
       "runtimeName": "front_hair",
       "sourceLayerName": "front_hair",
-      "depthMedian": 0.1429
+      "depthMedian": 0.1351
     },
     {
       "id": "arm_l",
@@ -313,7 +335,7 @@
       "height": 243,
       "runtimeName": "arm_l",
       "sourceLayerName": "arm_l",
-      "depthMedian": 0.1143
+      "depthMedian": 0.1081
     },
     {
       "id": "object_shotgun",
@@ -324,7 +346,7 @@
       "height": 552,
       "runtimeName": "object_shotgun",
       "sourceLayerName": "shotgun",
-      "depthMedian": 0.0857
+      "depthMedian": 0.0811
     },
     {
       "id": "object_pump",
@@ -335,7 +357,7 @@
       "height": 147,
       "runtimeName": "object_pump",
       "sourceLayerName": "pump",
-      "depthMedian": 0.0571
+      "depthMedian": 0.0541
     },
     {
       "id": "object_glove_2",
@@ -346,7 +368,7 @@
       "height": 112,
       "runtimeName": "object_glove_2",
       "sourceLayerName": "hand_r",
-      "depthMedian": 0.0286
+      "depthMedian": 0.027
     },
     {
       "id": "object_glove_1",
@@ -364,10 +386,10 @@
     {
       "id": "mouth_close",
       "file": "expressions/mouth_close.png",
-      "left": 348,
-      "top": 209,
-      "width": 13,
-      "height": 9,
+      "left": 341,
+      "top": 202,
+      "width": 27,
+      "height": 22,
       "side": null,
       "fade": "mouthClose"
     },
@@ -425,6 +447,7 @@
     "expression:eye_smile",
     "part:eyebrow_1",
     "part:eyebrow_2",
+    "part:bottomwear_skirt_under",
     "part:bottomwear_skirt",
     "part:topwear",
     "part:arm_r",
@@ -433,6 +456,7 @@
     "part:topwear_vest",
     "part:side_hair_r",
     "part:side_hair_l",
+    "part:head",
     "part:front_hair",
     "part:arm_l",
     "part:object_shotgun",
