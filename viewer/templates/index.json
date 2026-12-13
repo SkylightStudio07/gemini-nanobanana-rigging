@@ -66,5 +66,20 @@
       "ko": "마키나"
     },
     "settings": {}
+  },
+  {
+    "id": "karina",
+    "name": {
+      "en": "Karina",
+      "ko": "카리나"
+    },
+    "settings": {
+      "hairSway": 3,
+      "bodySway": 1,
+      "headFollow": 1.2,
+      "breathing": 0.012,
+      "bodyBob": 0.04,
+      "armSway": 0
+    }
   }
 ]

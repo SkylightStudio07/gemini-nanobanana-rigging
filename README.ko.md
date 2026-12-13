@@ -1,5 +1,11 @@
 # gemini-nanobanana-rigging
 
+**[뷰어 열기](https://skylightstudio07.github.io/gemini-nanobanana-rigging/viewer/)**: 이 스킬의 결과물로 리깅한 캐릭터 여섯 명이 브라우저에서 바로 움직입니다. 템플릿 목록에서 고르면 됩니다.
+
+[![샘플 리그와 뼈를 띄운 뷰어](showcase/viewer.ko.png)](https://skylightstudio07.github.io/gemini-nanobanana-rigging/viewer/)
+
+뼈를 띄운 뷰어. 뼈에 붙은 이름이 각 파츠가 어떻게 움직일지를 정합니다.
+
 완성된 일러스트 한 장을 픽셀이 맞는 RGBA 파츠(머리카락, 귀, 얼굴, 옷, 팔다리, 꼬리…)로 나누고, 리깅에 바로 쓸 폴더로 내보내는 Claude Code 플러그인입니다. Live2D식 리그, Spine, 패럴랙스, 퍼펫 애니메이션용입니다.
 
 이미지 모델은 Google Gemini 이미지 모델("나노 바나나")입니다. 백엔드는 두 가지를 지원하고, 나머지 과정은 둘 다 같습니다.
@@ -8,12 +14,6 @@
 |---|---|---|---|---|
 | **Vertex AI / AI Studio** | `run_vertex.py` | 장당 과금, 2K 기준 호출당 약 $0.05 | RGB JPG, 마젠타나 초록 배경을 키로 제거 | 안정적, 장당 40초쯤, 서비스 계정이나 API 키 필요 |
 | **Antigravity CLI(`agy`)** | `run_agy.py` | 장당 과금 없음, agy 구독의 이미지 할당량 사용 | 요청하면 진짜 RGBA PNG | 할당량이 작음(몇 시간에 십여 장), 헤드리스 실행이 불안정할 때가 있음 |
-
-**[뷰어 열기](https://skylightstudio07.github.io/gemini-nanobanana-rigging/viewer/)**: 이 스킬의 결과물로 리깅한 캐릭터 다섯 명이 브라우저에서 바로 움직입니다. 템플릿 목록에서 고르면 됩니다.
-
-[![샘플 리그와 뼈를 띄운 뷰어](showcase/viewer.ko.png)](https://skylightstudio07.github.io/gemini-nanobanana-rigging/viewer/)
-
-뼈를 띄운 뷰어. 뼈에 붙은 이름이 각 파츠가 어떻게 움직일지를 정합니다.
 
 [English README](README.md)
 

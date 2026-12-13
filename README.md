@@ -1,5 +1,11 @@
 # gemini-nanobanana-rigging
 
+**[Open the viewer](https://skylightstudio07.github.io/gemini-nanobanana-rigging/viewer/)**: six characters rigged from this skill's output, playing in your browser. Pick one from the template list.
+
+[![The viewer with the sample rig and its bones shown](showcase/viewer.png)](https://skylightstudio07.github.io/gemini-nanobanana-rigging/viewer/)
+
+The viewer with bones shown. The names on the bones are what decides how each part moves.
+
 A Claude Code plugin that splits one finished illustration into pixel-aligned RGBA parts (hair, ears, face, clothing, limbs, tail…) and exports them as a rig-ready folder. For Live2D-style rigs, Spine, parallax or puppet animation.
 
 The image model is Google's Gemini image model ("Nano Banana"). Two backends are supported, and the rest of the pipeline is the same for both:
@@ -8,12 +14,6 @@ The image model is Google's Gemini image model ("Nano Banana"). Two backends are
 |---|---|---|---|---|
 | **Vertex AI / AI Studio** | `run_vertex.py` | paid per image, about $0.05 per call at 2K | RGB JPG, keyed from a magenta or green background | stable, about 40 s per image, needs a service account or API key |
 | **Antigravity CLI (`agy`)** | `run_agy.py` | no per-image billing, spends the agy subscription's image quota | real RGBA PNG when asked for | small quota (about a dozen images per few hours), headless runs can be flaky |
-
-**[Open the viewer](https://skylightstudio07.github.io/gemini-nanobanana-rigging/viewer/)**: five characters rigged from this skill's output, playing in your browser. Pick one from the template list.
-
-[![The viewer with the sample rig and its bones shown](showcase/viewer.png)](https://skylightstudio07.github.io/gemini-nanobanana-rigging/viewer/)
-
-The viewer with bones shown. The names on the bones are what decides how each part moves.
 
 [한국어 README](README.ko.md)
 
