@@ -1,0 +1,158 @@
+{
+  "schemaVersion": 1,
+  "kind": "unity-2d-animation-draft",
+  "canvas": {
+    "width": 1572,
+    "height": 1572,
+    "origin": "top-left"
+  },
+  "bounds": {
+    "left": 69,
+    "top": 74,
+    "right": 1488,
+    "bottom": 1554
+  },
+  "bones": [
+    {
+      "name": "hips",
+      "parent": null,
+      "x": 835,
+      "y": 690,
+      "length": 95
+    },
+    {
+      "name": "spine",
+      "parent": "hips",
+      "x": 860,
+      "y": 595,
+      "length": 115
+    },
+    {
+      "name": "chest",
+      "parent": "spine",
+      "x": 895,
+      "y": 465,
+      "length": 115
+    },
+    {
+      "name": "bust",
+      "parent": "chest",
+      "x": 845,
+      "y": 485,
+      "length": 105
+    },
+    {
+      "name": "neck",
+      "parent": "chest",
+      "x": 905,
+      "y": 355,
+      "length": 45
+    },
+    {
+      "name": "head",
+      "parent": "neck",
+      "x": 900,
+      "y": 310,
+      "length": 190
+    },
+    {
+      "name": "shoulder_r",
+      "parent": "chest",
+      "x": 1015,
+      "y": 430,
+      "length": 145
+    },
+    {
+      "name": "arm_r",
+      "parent": "shoulder_r",
+      "x": 1045,
+      "y": 580,
+      "length": 160
+    },
+    {
+      "name": "hand_r",
+      "parent": "arm_r",
+      "x": 985,
+      "y": 740,
+      "length": 75
+    },
+    {
+      "name": "thigh_front",
+      "parent": "hips",
+      "x": 765,
+      "y": 715,
+      "length": 325
+    },
+    {
+      "name": "shin_swing",
+      "parent": "thigh_front",
+      "x": 435,
+      "y": 650,
+      "length": 470
+    },
+    {
+      "name": "foot_front",
+      "parent": "shin_swing",
+      "x": 220,
+      "y": 1085,
+      "length": 190
+    },
+    {
+      "name": "hair_front_hair",
+      "parent": "head",
+      "x": 865,
+      "y": 135,
+      "length": 185
+    },
+    {
+      "name": "hair_front_hair_sweep",
+      "parent": "chest",
+      "x": 805,
+      "y": 180,
+      "length": 165
+    },
+    {
+      "name": "hair_side_hair_l",
+      "parent": "head",
+      "x": 830,
+      "y": 260,
+      "length": 225
+    },
+    {
+      "name": "hair_side_hair_l_tip",
+      "parent": "chest",
+      "x": 748,
+      "y": 540,
+      "length": 55
+    },
+    {
+      "name": "hair_side_hair_r",
+      "parent": "head",
+      "x": 970,
+      "y": 225,
+      "length": 205
+    },
+    {
+      "name": "hair_back_hair_r",
+      "parent": "head",
+      "x": 985,
+      "y": 280,
+      "length": 380
+    },
+    {
+      "name": "hair_back_hair_l",
+      "parent": "head",
+      "x": 785,
+      "y": 255,
+      "length": 620
+    }
+  ],
+  "mesh": {
+    "columns": 12,
+    "rows": 12,
+    "maxInfluences": 2
+  },
+  "poseSource": "manual",
+  "skirtBones": 0,
+  "warnings": []
+}
