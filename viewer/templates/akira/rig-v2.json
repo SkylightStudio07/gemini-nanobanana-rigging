@@ -115,15 +115,8 @@
       "name": "hair_side_hair_l",
       "parent": "head",
       "x": 830,
-      "y": 260,
-      "length": 225
-    },
-    {
-      "name": "hair_side_hair_l_tip",
-      "parent": "chest",
-      "x": 748,
-      "y": 540,
-      "length": 55
+      "y": 218,
+      "length": 105
     },
     {
       "name": "hair_side_hair_r",
@@ -145,6 +138,13 @@
       "x": 785,
       "y": 255,
       "length": 620
+    },
+    {
+      "name": "hair_side_hair_l_tip",
+      "parent": "neck",
+      "x": 815,
+      "y": 323,
+      "length": 106
     }
   ],
   "mesh": {
