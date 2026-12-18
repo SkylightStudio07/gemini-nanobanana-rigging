@@ -96,5 +96,20 @@
       "bodyBob": 0.04,
       "armSway": 0
     }
+  },
+  {
+    "id": "tonya",
+    "name": {
+      "en": "Tonya",
+      "ko": "토냐"
+    },
+    "settings": {
+      "hairSway": 3,
+      "bodySway": 1,
+      "headFollow": 1.2,
+      "breathing": 0.012,
+      "bodyBob": 0.04,
+      "armSway": 1.2
+    }
   }
 ]

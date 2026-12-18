@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 1,
+  "kind": "unity-2d-animation-draft",
+  "canvas": {
+    "width": 1024,
+    "height": 1024,
+    "origin": "top-left"
+  },
+  "bounds": {
+    "left": 240,
+    "top": 96,
+    "right": 797,
+    "bottom": 916
+  },
+  "bones": [
+    {
+      "name": "hips",
+      "parent": null,
+      "x": 580,
+      "y": 820,
+      "length": 100
+    },
+    {
+      "name": "spine",
+      "parent": "hips",
+      "x": 575,
+      "y": 700,
+      "length": 110
+    },
+    {
+      "name": "chest",
+      "parent": "spine",
+      "x": 570,
+      "y": 600,
+      "length": 100
+    },
+    {
+      "name": "neck",
+      "parent": "chest",
+      "x": 565,
+      "y": 490,
+      "length": 40
+    },
+    {
+      "name": "head",
+      "parent": "neck",
+      "x": 565,
+      "y": 450,
+      "length": 260
+    },
+    {
+      "name": "shoulder_l",
+      "parent": "chest",
+      "x": 430,
+      "y": 520,
+      "length": 260
+    },
+    {
+      "name": "arm_l",
+      "parent": "shoulder_l",
+      "x": 300,
+      "y": 740,
+      "length": 310
+    },
+    {
+      "name": "hand_l",
+      "parent": "arm_l",
+      "x": 330,
+      "y": 430,
+      "length": 60
+    },
+    {
+      "name": "shoulder_r",
+      "parent": "chest",
+      "x": 720,
+      "y": 530,
+      "length": 230
+    },
+    {
+      "name": "arm_r",
+      "parent": "shoulder_r",
+      "x": 760,
+      "y": 760,
+      "length": 180
+    },
+    {
+      "name": "hand_r",
+      "parent": "arm_r",
+      "x": 620,
+      "y": 870,
+      "length": 60
+    },
+    {
+      "name": "swing_tie",
+      "parent": "chest",
+      "x": 568,
+      "y": 505,
+      "length": 110
+    },
+    {
+      "name": "swing_tie_tip",
+      "parent": "swing_tie",
+      "x": 566,
+      "y": 640,
+      "length": 120
+    },
+    {
+      "name": "swing_badge",
+      "parent": "chest",
+      "x": 566,
+      "y": 520,
+      "length": 140
+    },
+    {
+      "name": "swing_badge_tip",
+      "parent": "swing_badge",
+      "x": 565,
+      "y": 680,
+      "length": 60
+    }
+  ],
+  "mesh": {
+    "columns": 8,
+    "rows": 8,
+    "maxInfluences": 2
+  },
+  "poseSource": "manual",
+  "skirtBones": 0,
+  "warnings": []
+}

@@ -1,0 +1,219 @@
+{
+  "schemaVersion": 1,
+  "status": "ready",
+  "canvas": {
+    "width": 1024,
+    "height": 1024,
+    "origin": "top-left"
+  },
+  "parts": [
+    {
+      "id": "back_hair",
+      "file": "layers/back_hair.png",
+      "left": 348,
+      "top": 96,
+      "width": 449,
+      "height": 370,
+      "runtimeName": "back_hair",
+      "sourceLayerName": "back_hair",
+      "depthMedian": 1.0
+    },
+    {
+      "id": "arm_wave",
+      "file": "layers/arm_wave.png",
+      "left": 240,
+      "top": 377,
+      "width": 234,
+      "height": 401,
+      "runtimeName": "arm_wave",
+      "sourceLayerName": "arm_wave",
+      "depthMedian": 0.9375
+    },
+    {
+      "id": "neck",
+      "file": "layers/neck.png",
+      "left": 487,
+      "top": 381,
+      "width": 163,
+      "height": 136,
+      "runtimeName": "neck",
+      "sourceLayerName": "neck",
+      "depthMedian": 0.875
+    },
+    {
+      "id": "top_shirt",
+      "file": "layers/top_shirt.png",
+      "left": 425,
+      "top": 428,
+      "width": 288,
+      "height": 347,
+      "runtimeName": "top_shirt",
+      "sourceLayerName": "shirt",
+      "depthMedian": 0.8125
+    },
+    {
+      "id": "head",
+      "file": "layers/head.png",
+      "left": 442,
+      "top": 143,
+      "width": 256,
+      "height": 316,
+      "runtimeName": "head",
+      "sourceLayerName": "head",
+      "depthMedian": 0.75
+    },
+    {
+      "id": "coat",
+      "file": "layers/coat.png",
+      "left": 388,
+      "top": 426,
+      "width": 408,
+      "height": 349,
+      "runtimeName": "coat",
+      "sourceLayerName": "coat",
+      "depthMedian": 0.5
+    },
+    {
+      "id": "swing_tie",
+      "file": "layers/swing_tie.png",
+      "left": 542,
+      "top": 491,
+      "width": 54,
+      "height": 283,
+      "runtimeName": "swing_tie",
+      "sourceLayerName": "tie",
+      "depthMedian": 0.4375
+    },
+    {
+      "id": "headwear_earmuff_l",
+      "file": "layers/headwear_earmuff_l.png",
+      "left": 399,
+      "top": 277,
+      "width": 82,
+      "height": 139,
+      "runtimeName": "headwear_earmuff_l",
+      "sourceLayerName": "earmuff_l",
+      "depthMedian": 0.375
+    },
+    {
+      "id": "headwear_earmuff_r",
+      "file": "layers/headwear_earmuff_r.png",
+      "left": 653,
+      "top": 290,
+      "width": 91,
+      "height": 131,
+      "runtimeName": "headwear_earmuff_r",
+      "sourceLayerName": "earmuff_r",
+      "depthMedian": 0.3125
+    },
+    {
+      "id": "side_hair_l",
+      "file": "layers/side_hair_l.png",
+      "left": 428,
+      "top": 142,
+      "width": 99,
+      "height": 290,
+      "runtimeName": "side_hair_l",
+      "sourceLayerName": "side_hair_l",
+      "depthMedian": 0.25
+    },
+    {
+      "id": "side_hair_r",
+      "file": "layers/side_hair_r.png",
+      "left": 613,
+      "top": 139,
+      "width": 99,
+      "height": 292,
+      "runtimeName": "side_hair_r",
+      "sourceLayerName": "side_hair_r",
+      "depthMedian": 0.1875
+    },
+    {
+      "id": "front_hair",
+      "file": "layers/front_hair.png",
+      "left": 413,
+      "top": 96,
+      "width": 318,
+      "height": 290,
+      "runtimeName": "front_hair",
+      "sourceLayerName": "bangs",
+      "depthMedian": 0.125
+    },
+    {
+      "id": "swing_badge",
+      "file": "layers/swing_badge.png",
+      "left": 514,
+      "top": 446,
+      "width": 114,
+      "height": 310,
+      "runtimeName": "swing_badge",
+      "sourceLayerName": "lanyard",
+      "depthMedian": 0.0625
+    },
+    {
+      "id": "arm_rest",
+      "file": "layers/arm_rest.png",
+      "left": 552,
+      "top": 444,
+      "width": 244,
+      "height": 472,
+      "runtimeName": "arm_rest",
+      "sourceLayerName": "arm_rest",
+      "depthMedian": 0.0
+    }
+  ],
+  "expressions": [
+    {
+      "id": "eye_close",
+      "file": "expressions/eye_close.png",
+      "left": 467,
+      "top": 321,
+      "width": 206,
+      "height": 57,
+      "side": null,
+      "fade": "eyeClose"
+    },
+    {
+      "id": "eye_smile",
+      "file": "expressions/eye_smile.png",
+      "left": 458,
+      "top": 320,
+      "width": 222,
+      "height": 102,
+      "side": null,
+      "fade": "eyeSmile"
+    },
+    {
+      "id": "mouth_open",
+      "file": "expressions/mouth_open.png",
+      "left": 549,
+      "top": 404,
+      "width": 39,
+      "height": 21,
+      "side": null,
+      "fade": "mouthOpen"
+    }
+  ],
+  "layerOrder": [
+    "part:back_hair",
+    "part:arm_wave",
+    "part:neck",
+    "part:top_shirt",
+    "part:head",
+    "expression:eye_close",
+    "expression:eye_smile",
+    "expression:mouth_open",
+    "part:coat",
+    "part:swing_tie",
+    "part:headwear_earmuff_l",
+    "part:headwear_earmuff_r",
+    "part:side_hair_l",
+    "part:side_hair_r",
+    "part:front_hair",
+    "part:swing_badge",
+    "part:arm_rest"
+  ],
+  "unityPixelsPerUnit": 100,
+  "warnings": [],
+  "source": "gemini-nanobanana-rigging"
+}
