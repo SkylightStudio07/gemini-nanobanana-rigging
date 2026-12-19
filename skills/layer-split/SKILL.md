@@ -11,9 +11,11 @@ One image call per layer group, all on the source's own canvas. Then a script pu
 - `scripts/run_agy.py`: runs the image calls through agy (free, subscription quota, about 12 images per few hours).
 - `scripts/run_vertex.py`: runs them on Vertex AI with a service-account JSON (or AI Studio with `--studio` and `GEMINI_API_KEY`). Paid per image; prints the estimate first and needs `--yes`.
 - `scripts/export_rigv2.py`: turns full-canvas layers plus a bone map (`RIG_MAP.json`) into a rig folder (`manifest.json`, `rig-v2.json`, `layers/`, `expressions/`).
+- `scripts/expression_patch.py`: cuts an expression patch (changed eye, mouth) out of an edited copy of the face: only the pixels that differ inside a box.
 - `references/layer-plans.md`: ready plans (basic 10 parts, Live2D ~24 parts, mecha/prop) and how to order them.
 - `references/prompting.md`: the prompt template, why each line is there, and the failure gallery.
 - `references/rig-map.md`: how to write `RIG_MAP.json` — which bone names and layer ids make a part move, expression layers, and what to check in the viewer.
+- `references/expressions-and-fixes.md`: expression patches from one edit call, in-between eye frames, emoticon faces, and fixes for hair that separates or swings too much.
 
 ## Rules
 
