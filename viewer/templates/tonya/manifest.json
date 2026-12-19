@@ -8,15 +8,26 @@
  },
  "parts": [
   {
-   "id": "back_hair",
-   "file": "layers/back_hair.png",
+   "id": "back_hair_l",
+   "file": "layers/back_hair_l.png",
    "left": 348,
    "top": 96,
-   "width": 449,
-   "height": 370,
-   "runtimeName": "back_hair",
-   "sourceLayerName": "back_hair",
+   "width": 246,
+   "height": 366,
+   "runtimeName": "back_hair_l",
+   "sourceLayerName": "back_hair_l",
    "depthMedian": 1.0
+  },
+  {
+   "id": "back_hair_r",
+   "file": "layers/back_hair_r.png",
+   "left": 550,
+   "top": 96,
+   "width": 247,
+   "height": 370,
+   "runtimeName": "back_hair_r",
+   "sourceLayerName": "back_hair_r",
+   "depthMedian": 0.963
   },
   {
    "id": "arm_wave_upper",
@@ -27,7 +38,7 @@
    "height": 285,
    "runtimeName": "arm_wave_upper",
    "sourceLayerName": "arm_wave_upper",
-   "depthMedian": 0.9583
+   "depthMedian": 0.9259
   },
   {
    "id": "arm_wave_fore",
@@ -38,7 +49,7 @@
    "height": 247,
    "runtimeName": "arm_wave_fore",
    "sourceLayerName": "arm_wave_fore",
-   "depthMedian": 0.9167
+   "depthMedian": 0.8889
   },
   {
    "id": "neck",
@@ -49,7 +60,7 @@
    "height": 136,
    "runtimeName": "neck",
    "sourceLayerName": "neck",
-   "depthMedian": 0.875
+   "depthMedian": 0.8519
   },
   {
    "id": "top_shirt",
@@ -60,7 +71,7 @@
    "height": 347,
    "runtimeName": "top_shirt",
    "sourceLayerName": "shirt",
-   "depthMedian": 0.8333
+   "depthMedian": 0.8148
   },
   {
    "id": "head",
@@ -71,7 +82,7 @@
    "height": 316,
    "runtimeName": "head",
    "sourceLayerName": "head",
-   "depthMedian": 0.7917
+   "depthMedian": 0.7778
   },
   {
    "id": "coat",
@@ -82,7 +93,7 @@
    "height": 349,
    "runtimeName": "coat",
    "sourceLayerName": "coat",
-   "depthMedian": 0.25
+   "depthMedian": 0.2963
   },
   {
    "id": "swing_tie",
@@ -93,7 +104,7 @@
    "height": 283,
    "runtimeName": "swing_tie",
    "sourceLayerName": "tie",
-   "depthMedian": 0.2083
+   "depthMedian": 0.2593
   },
   {
    "id": "headwear_earmuff_l",
@@ -104,7 +115,7 @@
    "height": 137,
    "runtimeName": "headwear_earmuff_l",
    "sourceLayerName": "earmuff_l_clean",
-   "depthMedian": 0.1667
+   "depthMedian": 0.2222
   },
   {
    "id": "headwear_earmuff_r",
@@ -115,7 +126,29 @@
    "height": 129,
    "runtimeName": "headwear_earmuff_r",
    "sourceLayerName": "earmuff_r_clean",
-   "depthMedian": 0.125
+   "depthMedian": 0.1852
+  },
+  {
+   "id": "side_hair_l",
+   "file": "layers/side_hair_l.png",
+   "left": 420,
+   "top": 137,
+   "width": 114,
+   "height": 295,
+   "runtimeName": "side_hair_l",
+   "sourceLayerName": "side_hair_l_wide",
+   "depthMedian": 0.1481
+  },
+  {
+   "id": "side_hair_r",
+   "file": "layers/side_hair_r.png",
+   "left": 609,
+   "top": 130,
+   "width": 116,
+   "height": 301,
+   "runtimeName": "side_hair_r",
+   "sourceLayerName": "side_hair_r_wide",
+   "depthMedian": 0.1111
   },
   {
    "id": "front_hair",
@@ -123,10 +156,10 @@
    "left": 413,
    "top": 96,
    "width": 318,
-   "height": 336,
+   "height": 290,
    "runtimeName": "front_hair",
-   "sourceLayerName": "front_hair_merged",
-   "depthMedian": 0.0833
+   "sourceLayerName": "bangs_soft",
+   "depthMedian": 0.0741
   },
   {
    "id": "swing_badge",
@@ -137,7 +170,7 @@
    "height": 310,
    "runtimeName": "swing_badge",
    "sourceLayerName": "lanyard",
-   "depthMedian": 0.0417
+   "depthMedian": 0.037
   },
   {
    "id": "arm_rest",
@@ -184,7 +217,8 @@
   }
  ],
  "layerOrder": [
-  "part:back_hair",
+  "part:back_hair_l",
+  "part:back_hair_r",
   "part:arm_wave_upper",
   "part:arm_wave_fore",
   "part:neck",
@@ -197,6 +231,8 @@
   "part:swing_tie",
   "part:headwear_earmuff_l",
   "part:headwear_earmuff_r",
+  "part:side_hair_l",
+  "part:side_hair_r",
   "part:front_hair",
   "part:swing_badge",
   "part:arm_rest"

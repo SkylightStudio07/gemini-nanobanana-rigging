@@ -117,6 +117,34 @@
       "x": 565,
       "y": 680,
       "length": 60
+    },
+    {
+      "name": "hair_back_hair_l",
+      "parent": "head",
+      "x": 425,
+      "y": 365,
+      "length": 55
+    },
+    {
+      "name": "hair_back_hair_l_tip",
+      "parent": "hair_back_hair_l",
+      "x": 405,
+      "y": 420,
+      "length": 40
+    },
+    {
+      "name": "hair_back_hair_r",
+      "parent": "head",
+      "x": 720,
+      "y": 365,
+      "length": 55
+    },
+    {
+      "name": "hair_back_hair_r_tip",
+      "parent": "hair_back_hair_r",
+      "x": 740,
+      "y": 420,
+      "length": 40
     }
   ],
   "mesh": {
